@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="기준곡 하나로 시작하는 찬양 콘티. 같은 키 후보곡, 화음 듣기, 마디 진행, A4 콘티 파일까지 무료로 쓰는 찬양 인도자 도구.">
-<meta name="theme-color" content="#24368f">
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -20,41 +23,44 @@ img{max-width:100%}
 <title>콘티노트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Music&display=swap">
 <style>
 /* Layout: 왼쪽은 곡을 고르고 화음을 듣는 작업대, 오른쪽에는 매주 보내는 콘티 한 장이 붙어 있다 */
 :root{
-  --bg:#eef0f5; --surface:#ffffff; --paper:#ffffff; --ink:#151a2d; --muted:#5b6176;
-  --line:#d8dbe5; --line-strong:#b6bccf;
-  --navy:#24368f; --navy-ink:#ffffff; --navy-soft:#e6e9f8;
-  --crimson:#a1232d; --crimson-soft:#f9e8ea;
-  --ok:#1f7a4d;
-  --key-w:#ffffff; --key-b:#1a1e30; --key-edge:#c3c7d6;
-  --key-tone:#f6d3d6; --key-ref:#d5dbf7; --key-tone-edge:#a1232d; --key-ref-edge:#24368f;
-  --shadow:0 1px 2px rgba(20,26,45,.06),0 10px 28px rgba(20,26,45,.09);
-  --f-display:"Gowun Batang","AppleMyungjo","Nanum Myeongjo",serif;
-  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --bg:#f5f4f0; --surface:#ffffff; --paper:#ffffff; --ink:#1c1b19; --muted:#6f6c66;
+  --line:#e7e4dd; --line-strong:#cfcbc2;
+  --navy:#1c1b19; --navy-ink:#ffffff; --navy-soft:#ecebe5;
+  --crimson:#a1232d; --crimson-soft:#f6e8e6;
+  --ok:#2f7a4f;
+  --fill:rgba(28,27,24,.055); --fill-2:rgba(28,27,24,.095); --seg-on:#ffffff;
+  --key-w:#ffffff; --key-b:#1c1b19; --key-edge:#cfcbc2;
+  --key-tone:#f3d5d2; --key-ref:#dbe3f1; --key-tone-edge:#a1232d; --key-ref-edge:#3f5b8c;
+  --shadow:0 1px 2px rgba(28,27,24,.05),0 8px 24px rgba(28,27,24,.07);
+  --f-display:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d1020; --surface:#141932; --paper:#1a2040; --ink:#e7e9f4; --muted:#9ca2bc;
-  --line:#2a3156; --line-strong:#414b7a;
-  --navy:#a9b8ff; --navy-ink:#0d1020; --navy-soft:#222b57;
-  --crimson:#ff9599; --crimson-soft:#3a1d2b;
-  --ok:#6fd3a0;
-  --key-w:#d9dcea; --key-b:#070912; --key-edge:#8d93ad;
-  --key-tone:#f2c4c8; --key-ref:#c9d1f5;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+  --bg:#0f0f0e; --surface:#1b1b1a; --paper:#232321; --ink:#f2f1ed; --muted:#9d9a93;
+  --line:#2d2c2a; --line-strong:#454440;
+  --navy:#f2f1ed; --navy-ink:#121211; --navy-soft:#2b2a27;
+  --crimson:#ff8f86; --crimson-soft:#3a201e;
+  --ok:#7fd1a1;
+  --fill:rgba(255,255,255,.07); --fill-2:rgba(255,255,255,.12); --seg-on:#3b3a37;
+  --key-w:#e6e4de; --key-b:#0b0b0a; --key-edge:#8d8a83;
+  --key-tone:#f1c9c4; --key-ref:#c9d4ea; --key-tone-edge:#d9534f; --key-ref-edge:#7f9ccf;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0d1020; --surface:#141932; --paper:#1a2040; --ink:#e7e9f4; --muted:#9ca2bc;
-  --line:#2a3156; --line-strong:#414b7a;
-  --navy:#a9b8ff; --navy-ink:#0d1020; --navy-soft:#222b57;
-  --crimson:#ff9599; --crimson-soft:#3a1d2b;
-  --ok:#6fd3a0;
-  --key-w:#d9dcea; --key-b:#070912; --key-edge:#8d93ad;
-  --key-tone:#f2c4c8; --key-ref:#c9d1f5;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+  --bg:#0f0f0e; --surface:#1b1b1a; --paper:#232321; --ink:#f2f1ed; --muted:#9d9a93;
+  --line:#2d2c2a; --line-strong:#454440;
+  --navy:#f2f1ed; --navy-ink:#121211; --navy-soft:#2b2a27;
+  --crimson:#ff8f86; --crimson-soft:#3a201e;
+  --ok:#7fd1a1;
+  --fill:rgba(255,255,255,.07); --fill-2:rgba(255,255,255,.12); --seg-on:#3b3a37;
+  --key-w:#e6e4de; --key-b:#0b0b0a; --key-edge:#8d8a83;
+  --key-tone:#f1c9c4; --key-ref:#c9d4ea; --key-tone-edge:#d9534f; --key-ref-edge:#7f9ccf;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -68,6 +74,11 @@ button{cursor:pointer}
 /* 상단: 예배 고르기 */
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
 .brand{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0}
+.brand-name{all:unset;display:inline-block;max-width:min(62vw,13em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;cursor:pointer;border-radius:6px}
+.brand-name:hover{text-decoration:underline dotted var(--line-strong);text-underline-offset:5px;text-decoration-thickness:2px}
+.brand-name:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.brand-in{font:inherit;letter-spacing:inherit;color:var(--ink);border:0;background:var(--fill);border-radius:8px;padding:0 8px;width:min(62vw,11em);max-width:100%}
+.brand-in:focus{outline:none;box-shadow:0 0 0 2px var(--ink)}
 .brand small{display:block;font-family:var(--f-body);font-weight:400;font-size:12.5px;color:var(--muted);letter-spacing:.01em;margin-top:2px}
 .svc{display:flex;flex-wrap:wrap;gap:6px}
 .svc button{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;display:flex;gap:6px;align-items:baseline}
@@ -81,7 +92,7 @@ button{cursor:pointer}
 .layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"base" "pick" "sheet" "chords" "seq"}
 .a-base{grid-area:base}.a-seq{grid-area:seq}.a-chords{grid-area:chords}.a-pick{grid-area:pick}.a-sheet{grid-area:sheet;min-width:0}
 @media (min-width:768px){
-  .layout{grid-template-columns:minmax(0,1fr) minmax(330px,400px);grid-template-areas:"base sheet" "chords sheet" "seq sheet" "pick sheet";align-items:start}
+  .layout{grid-template-columns:minmax(0,1fr) minmax(330px,400px);grid-template-areas:"base sheet" "pick sheet" "chords sheet" "seq sheet";align-items:start}
   .a-sheet{align-self:stretch}
   .sheet-stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px)}
 }
@@ -230,6 +241,46 @@ textarea.field{resize:vertical;min-height:64px;line-height:1.5}
 button.tag{cursor:pointer;color:var(--muted)}
 button.tag.set{color:var(--ink);border-color:var(--ink)}
 .slot-why{font-size:12px;color:var(--muted);margin-top:4px}
+.slot-key{position:relative;display:inline-block;margin-left:6px;font-family:var(--f-body);font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+.slot-key .kv{text-decoration:underline dotted var(--line-strong);text-underline-offset:4px}
+.slot-key select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.slot-key:focus-within .kv{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
+.cp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.cp-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy)}
+.cp-row .seg button{padding:5px 10px;font-size:13px}
+.cp-add{display:flex;gap:8px}
+.cp-add .field{flex:1;min-width:0}
+#cpText{font-size:14px;line-height:1.6}
+.find-row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0 8px}
+.find-row .cl{margin:0}
+.find-row a.btn{text-decoration:none;color:var(--ink)}
+.find-row .hint{flex:1 1 100%;font-size:12px}
+.slot-note{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.slot-note b{color:var(--ink);font-weight:650}
+.note-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.note-list li{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.note-song{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.note-song .num{color:var(--muted)}
+.note-song b{font-size:16px;letter-spacing:-.02em}
+.note-song .nk{font-weight:650}
+.note-tags{display:flex;flex-wrap:wrap;gap:6px}
+.note-tags .chip{font-family:var(--f-body);font-weight:500;font-size:13px;padding:5px 11px;color:var(--muted)}
+.note-tags .chip[aria-pressed="true"]{color:var(--navy-ink)}
+.pv-notes{background:var(--surface);border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.pv-notes .cl{margin:0}
+.pv-note .hint{font-size:12px}
+.hist-notes{font-size:12.5px;color:var(--muted);line-height:1.55;display:flex;flex-direction:column;gap:2px}
+.hist-notes b{color:var(--ink);font-weight:600}
+.slot-form{all:unset;display:block;cursor:pointer;margin-top:7px;font-family:var(--f-body);font-size:14px;font-weight:650;letter-spacing:0;word-spacing:-.05em;color:var(--ink);overflow-wrap:anywhere;line-height:1.45}
+.slot-form:hover{text-decoration:underline dotted var(--line-strong);text-underline-offset:4px}
+.slot-form:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
+.form-edit{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;border-radius:12px;background:var(--fill)}
+.form-in{font-weight:650;font-size:15px;background:var(--surface)}
+.form-chips{display:flex;flex-wrap:wrap;gap:5px}
+.form-chips .chip{padding:4px 9px;font-size:13px;background:var(--surface)}
+.form-foot{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.form-foot .hint{flex:1 1 180px;font-size:11.5px}
 .slot-tools{display:flex;gap:2px}
 .icon{width:30px;height:30px;border:1px solid transparent;background:transparent;border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:14px;line-height:1}
 .icon:hover{border-color:var(--line-strong);color:var(--ink)}
@@ -452,13 +503,147 @@ button.tag.set{color:var(--ink);border-color:var(--ink)}
 .toast.show{opacity:1}
 @media (min-width:768px){.toast{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+/* ---------- 디자인: 따뜻한 종이색 바탕에 먹색 글자, 붉은색은 코드와 경고에만. 테두리 대신 면과 여백으로 나눈다 ---------- */
+body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 머리 */
+.top{border-bottom:0;padding-bottom:4px;margin-bottom:14px;align-items:center}
+.top{column-gap:12px}
+.top>.btn{white-space:nowrap}
+@media (min-width:768px) and (max-width:1199px){.brand small{display:none}.datebox{gap:6px}}
+@media (min-width:768px) and (max-width:1023px){.brand{order:0}.top>.btn{order:1}.svc{order:2;flex:1 1 calc(100% - 260px);min-width:0}.datebox{order:3}}
+.brand{font-family:var(--f-body);font-weight:800;font-size:26px;letter-spacing:-.035em}
+.brand small{font-size:12.5px;font-weight:500;letter-spacing:-.01em;margin-top:3px}
+.svc{background:var(--fill);border-radius:12px;padding:3px;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.svc::-webkit-scrollbar{display:none}
+.svc button{border:0;background:transparent;border-radius:9px;padding:6px 12px;font-weight:500;white-space:nowrap;color:var(--muted)}
+.svc button small{font-variant-numeric:tabular-nums}
+.svc button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05)}
+.svc button[aria-pressed="true"] small{opacity:1;color:var(--muted)}
+.datebox input,.field,.sec-head select,.builder select,#addSec,.slot-meta select,.ink-bar select,.edit-form select{border:0;background:var(--fill);border-radius:10px}
+.datebox input{padding:6px 10px}
+.field{padding:10px 12px}
+.field:focus,.datebox input:focus{outline:none;background:var(--surface);box-shadow:0 0 0 2px var(--ink)}
+.field::placeholder{color:var(--muted);opacity:.8}
+/* 칸: 테두리 없는 면, 번호 배지 대신 제목 */
+.layout{gap:14px}
+.panel{border:0;border-radius:18px;padding:18px 18px 20px}
+.panel>h2{font-size:17px;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin-bottom:14px;flex-wrap:wrap}
+.panel>h2 .n{display:none}
+.cl-tip{font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:-.01em}
+.cl,.group-h{letter-spacing:-.005em;font-size:12.5px;font-weight:600}
+.hint{letter-spacing:-.01em}
+/* 버튼: 진한 버튼은 하나, 나머지는 옅은 면 */
+.btn{border:0;background:var(--fill);border-radius:10px;padding:8px 14px;font-weight:550;transition:background .15s,opacity .15s}
+.btn:hover{background:var(--fill-2)}
+.btn.primary{background:var(--navy);color:var(--navy-ink);font-weight:650}
+.btn.primary:hover{background:var(--navy);opacity:.86}
+.btn.sm{padding:5px 10px;border-radius:8px;font-size:13px}
+.btn.danger{background:var(--crimson-soft);color:var(--crimson)}
+.btn.rec{background:var(--crimson-soft);color:var(--crimson)}
+.btn.rec[aria-pressed="true"]{background:var(--crimson);color:#ffffff}
+.icon{border:0;border-radius:8px}
+.icon:hover{background:var(--fill)}
+.img-tools .icon{border:0;background:var(--fill)}
+/* 아이폰식 세그먼트 */
+.seg{border:0;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
+.seg button{border-radius:8px;color:var(--muted);font-weight:500}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(0,0,0,.1),0 1px 6px rgba(0,0,0,.05)}
+/* 키 단추·칩·필터·탭 */
+.keys button{border:0;background:var(--fill);border-radius:9px}
+.keys button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.chip{border:0;background:var(--fill);color:var(--ink);border-radius:7px}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.filters button{border:0;background:var(--fill);font-weight:500}
+.filters button{color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:650;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.icon{font-size:17px}
+.slot-meta select.ssel:has(option[value=""]:checked){color:var(--muted)}
+.tabs button{letter-spacing:-.01em}
+.tabs button[aria-selected="true"]{border-bottom-color:var(--ink)}
+.add{border:0;background:var(--fill);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:600}
+.add:hover{background:var(--fill-2)}
+.add[disabled]{background:transparent;color:var(--ok)}
+.k{color:var(--ink)}
+.keybadge{background:var(--navy);color:var(--navy-ink);border-radius:16px}
+.base-title{font-family:var(--f-body);font-weight:750;letter-spacing:-.035em;font-size:26px}
+.listbox{border:0;background:var(--bg);border-radius:14px;padding:0 12px}
+.listbox .group-h{background:var(--bg)}
+.row-title{font-weight:500;letter-spacing:-.015em}
+.row-title button,.slot-title button,.base-title button{text-decoration-color:var(--line-strong)}
+/* 화음·코드 */
+.chord{border:0;background:var(--fill);border-radius:12px}
+.chord:hover{background:var(--fill-2)}
+.chord.on,.pchip.on,.pchord.armed,.km.on,.cell.hitflash{background:var(--crimson-soft);box-shadow:inset 0 0 0 1.5px var(--crimson)}
+.pchip,.pchord,.km{border:0;background:var(--fill)}
+.km.mine{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.km.drop{background:var(--navy-soft);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.kbd{border-radius:0 0 10px 10px}
+.wk .mc.mid{color:var(--key-ref-edge)}
+/* 마디 진행 */
+.sec{border:0;background:var(--bg);border-radius:14px;padding:12px}
+.cell{border-color:var(--line-strong);border-radius:8px}
+.cell.filled{border:0;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.cell.drop,.cell.now{background:var(--navy-soft);box-shadow:inset 0 0 0 2px var(--ink)}
+.palette{border-bottom:0;box-shadow:0 10px 12px -14px rgba(0,0,0,.35)}
+.builder{border:0;background:var(--bg);border-radius:12px;padding:10px 14px}
+/* 콘티: 종이 한 장이 바탕 위에 놓인 모양 */
+.a-sheet.panel{background:transparent;padding:4px 0 0}
+.paper{border:0;border-radius:6px;box-shadow:0 1px 1px rgba(0,0,0,.04),0 10px 30px rgba(28,27,24,.09);padding:22px 20px 18px}
+.slot .num{font-family:var(--f-body);font-weight:300;font-size:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+.slot.empty .num{color:var(--line-strong)}
+.slot-title{font-family:var(--f-body);font-weight:700;letter-spacing:-.025em;font-size:18px}
+.tag{border:0;background:var(--fill);border-radius:6px}
+.tag.main,button.tag.set{background:var(--navy);color:var(--navy-ink)}
+.tag.pray{background:var(--crimson-soft);color:var(--crimson)}
+.example,.rule{background:var(--fill)}
+.slot-meta select{background:var(--fill);color:var(--ink)}
+/* 창: 컴퓨터는 가운데, 폰은 아래에서 올라오는 시트 */
+.dlg{border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.28)}
+.dlg::backdrop{background:rgba(20,19,17,.4);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlg-head{border-bottom:0;padding:16px 18px 8px}
+.dlg-head h3{font-family:var(--f-body);font-weight:750;letter-spacing:-.03em;font-size:20px}
+.dlg-body{padding:8px 18px 20px}
+.pv-tabs{padding:6px 18px 0}
+.pv-body{padding:12px 16px}
+@media (max-width:767px){
+  .dlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:94%}
+  .dlg.pv,.dlg.ink{height:94%}
+}
+/* 폰 아래 이동 막대: 반투명 */
+.tray{background:color-mix(in srgb,var(--surface) 80%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line)}
+.tray button[aria-current="true"]{background:transparent;color:var(--ink);font-weight:700}
+.tray button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tray button b{display:inline;font-size:11.5px;color:inherit;margin-left:1px}
+.tray button{font-size:11.5px;gap:3px;padding:6px 2px 4px}
+@media (max-width:767px){.svc{margin-inline:0;padding:3px}}
+/* 그 밖 */
+.confirm{border-radius:12px}
+.toast{border-radius:999px;padding:10px 18px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.install-bar{background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:var(--shadow)}
+.install-bar .ib-text{color:var(--muted)}
+.install-bar b{color:var(--ink)}
+.install-bar .btn{background:var(--navy);color:var(--navy-ink)}
+.install-bar .btn.ib-close{background:var(--fill);color:var(--ink);box-shadow:none}
+.stat b,.stat-row .cnt{color:var(--ink)}
+.bar i{background:var(--ink)}
+.hist-head b,.prog-list b,.onboard b,.flow{font-family:var(--f-body);font-weight:700;letter-spacing:-.02em}
+.hist-songs mark{background:var(--fill-2)}
+.edit-form{border:0;background:var(--fill);border-radius:12px}
+.ppt-song{border:0;background:var(--bg);border-radius:12px}
+.mel-sec{border-radius:12px}
+.mel-sec h4{color:#1c1b19}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.ink-bar .btn[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.ex-pages img{border:0;box-shadow:var(--shadow);border-radius:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="installBar"></div>
   <header class="top">
-    <h1 class="brand">콘티노트<small>기준곡 하나로 시작하는 찬양 콘티</small></h1>
+    <h1 class="brand"><button class="brand-name" id="brandName" type="button" title="눌러서 제목 바꾸기">콘티노트</button><small id="brandSub">기준곡 하나로 시작하는 찬양 콘티</small></h1>
     <div class="svc" id="svc" role="group" aria-label="예배 선택"></div>
     <label class="datebox" for="date">날짜 <input type="date" id="date"></label>
     <button class="btn scorebtn" id="scoreBtn" type="button">악보</button>
@@ -617,6 +802,7 @@ button.tag.set{color:var(--ink);border-color:var(--ink)}
               <button class="btn primary" id="exportBtn" type="button">콘티 파일 만들기</button>
               <button class="btn" id="pptBtn" type="button">예배 PPT 만들기</button>
               <button class="btn" id="saveHist" type="button">기록에 저장</button>
+              <button class="btn" id="noteBtn" type="button" hidden>예배 후 노트</button>
               <button class="btn" id="copy">단톡방용 텍스트 복사</button>
               <button class="btn" id="addSlot">자리 추가</button>
               <button class="btn" id="clear">비우기</button>
@@ -630,10 +816,10 @@ button.tag.set{color:var(--ink);border-color:var(--ink)}
 </div>
 
 <nav class="tray" id="tray" aria-label="화면 이동">
-  <button type="button" data-go="base"><b>♫</b>곡 고르기</button>
-  <button type="button" data-go="sheet"><b id="trayCount">0/4</b>콘티</button>
-  <button type="button" data-go="chordsPanel"><b>♪</b>화음</button>
-  <button type="button" data-go="seqPanel"><b>♩</b>마디</button>
+  <button type="button" data-go="base"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M19.5 19.5l-4.6-4.6"/></svg><span>곡 고르기</span></button>
+  <button type="button" data-go="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><path d="M10 12h5M10 15.5h5"/></svg><span>콘티 <b id="trayCount">0/4</b></span></button>
+  <button type="button" data-go="chordsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9.2 19v-6.5M14.8 19v-6.5"/><rect x="7.7" y="5" width="3" height="7.5" rx=".5" fill="currentColor" stroke="none"/><rect x="13.3" y="5" width="3" height="7.5" rx=".5" fill="currentColor" stroke="none"/></svg><span>화음</span></button>
+  <button type="button" data-go="seqPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M9.2 6v12M14.8 6v12"/></svg><span>마디</span></button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -666,6 +852,20 @@ button.tag.set{color:var(--ink);border-color:var(--ink)}
 <dialog class="dlg" id="progDlg" aria-labelledby="progTitle">
   <div class="dlg-head"><h3 id="progTitle">진행 보관함</h3><button class="icon" type="button" data-close aria-label="닫기">✕</button></div>
   <div class="dlg-body" id="progBody"></div>
+</dialog>
+<dialog class="dlg" id="cpDlg" aria-labelledby="cpTitle">
+  <div class="dlg-head"><h3 id="cpTitle">단톡방 텍스트</h3><div class="row-btns"><button class="btn" id="cpShare" type="button" hidden>보내기</button><button class="btn primary" id="cpCopy" type="button">복사</button><button class="icon" id="cpClose" type="button" aria-label="닫기">✕</button></div></div>
+  <div class="dlg-body">
+    <div class="group-h" style="margin:0"><span>상용문구</span><span>체크한 문구가 콘티 위·아래에 붙어요</span></div>
+    <ul class="cp-list" id="cpList"></ul>
+    <form class="cp-add" id="cpAdd" autocomplete="off"><input class="field" id="cpNew" placeholder="새 문구 (예: 이번 주 악보는 위 파일을 봐 주세요)" aria-label="새 상용문구"><button class="btn" type="submit">추가</button></form>
+    <label class="cl" for="cpText" style="margin:0">미리보기 · 여기서 고친 글이 그대로 복사돼요</label>
+    <textarea class="field" id="cpText" rows="9"></textarea>
+  </div>
+</dialog>
+<dialog class="dlg" id="noteDlg" aria-labelledby="noteTitle">
+  <div class="dlg-head"><h3 id="noteTitle">예배 후 노트</h3><div class="row-btns"><button class="btn" id="noteCancel" type="button">취소</button><button class="btn primary" id="noteSave" type="button">저장</button></div></div>
+  <div class="dlg-body" id="noteBody"></div>
 </dialog>
 <dialog class="dlg" id="chartDlg" aria-labelledby="chartTitle">
   <div class="dlg-head"><h3 id="chartTitle">코드 악보</h3><button class="icon" type="button" data-close aria-label="닫기">✕</button></div>
@@ -1063,11 +1263,24 @@ function targetFor(song, k) {
 }
 
 /* ---------- 콘티 조작 ---------- */
+// 송폼(곡 진행 순서) 메모: I - V1 - V2 - C - Br - C 처럼 적는다. 선택 사항
+const FORM_TOKENS = ['I', 'V1', 'V2', 'V3', 'PC', 'C', 'Br', 'Int', 'O'];
+const FORM_HELP = 'I 전주 · V 절 · PC 프리코러스 · C 후렴 · Br 브릿지 · Int 간주 · O 후주';
+let FE = -1;  // 송폼을 고치는 중인 자리
+const formTokens = f => String(f || '').split(/\s*[-–—>]\s*/).map(t => t.trim()).filter(Boolean);
+const FORM_CANON = {i: 'I', pc: 'PC', c: 'C', br: 'Br', b: 'Br', int: 'Int', o: 'O', e: 'E', tag: 'Tag'};
+const formTok = t => { const m = /^([a-z]+)(\d*)((?:\s*[x×]\s*\d+)?)$/i.exec(t); if (!m) return t; const k = m[1].toLowerCase(), base = k === 'v' ? 'V' : FORM_CANON[k]; return base ? base + m[2] + m[3].replace(/\s*[x×]\s*/i, '×') : t; };
+const formText = f => formTokens(f).map(formTok).join(' - ');
+// 같은 곡을 지난번에 부를 때 적은 송폼(기록에서 가장 최근 것)
+function lastForm(n) {
+  for (const c of HIST) for (const sg of c.songs || []) if ((sg.n || norm(sg.t)) === n && sg.form) return sg.form;
+  return '';
+}
 function addSong(song, from, to, extra = {}) {
   if (inConti(song.id)) { toast('이미 콘티에 있어요'); return false; }
   let i = state.slots.indexOf(null);
   if (i < 0) { toast('자리가 다 찼어요. 한 곡을 빼거나 자리를 추가하세요'); return false; }
-  state.slots[i] = {id: song.id, t: song.t, from: from || '', to: to || from || '', tempo: '', role: '', why: '', ...extra};
+  state.slots[i] = {id: song.id, t: song.t, from: from || '', to: to || from || '', tempo: '', role: '', why: '', form: lastForm(song.n), ...extra};
   state.example = false;
   toast(`${CIRC[i]} ${song.t} 넣었어요`);
   commit(); return true;
@@ -1089,7 +1302,32 @@ function setService(svc) {
 }
 
 /* ---------- 그리기 ---------- */
+// 화면 제목: 눌러서 바꾼다(예: ○○교회 찬양팀). 비우면 처음 이름으로 돌아간다
+// 콘티 상태와 따로 저장한다(새 콘티를 시작해도 제목은 그대로)
+const BRAND0 = $('#brandName').textContent, SUB0 = $('#brandSub').textContent, TITLE_KEY = STORE + '.title';
+let APP_TITLE = (() => { try { return localStorage.getItem(TITLE_KEY) || ''; } catch (e) { return ''; } })();
+function renderBrand() {
+  const t = APP_TITLE.trim();
+  if ($('#brandName')) $('#brandName').textContent = t || BRAND0;
+  $('#brandSub').textContent = t ? BRAND0 : SUB0;
+  document.title = t ? `${t} · ${BRAND0}` : BRAND0;
+}
+function setAppTitle(v) { APP_TITLE = String(v || '').trim().slice(0, 30); try { localStorage.setItem(TITLE_KEY, APP_TITLE); } catch (e) {} renderBrand(); }
+function editBrand() {
+  const b = $('#brandName');
+  const inp = h('input', {class: 'brand-in', value: APP_TITLE, placeholder: BRAND0, maxlength: 30, 'aria-label': '화면 제목', autocomplete: 'off'});
+  let cancel = false;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } else if (e.key === 'Escape') { cancel = true; inp.blur(); } });
+  inp.addEventListener('blur', () => {
+    const before = APP_TITLE;
+    inp.replaceWith(b);
+    if (!cancel) setAppTitle(inp.value); else renderBrand();
+    if (!cancel && APP_TITLE !== before) toast(APP_TITLE ? '제목을 바꿨어요' : `"${BRAND0}"로 돌렸어요`);
+  });
+  b.replaceWith(inp); inp.focus(); inp.select();
+}
 function renderTop() {
+  renderBrand();
   fill($('#svc'), ...Object.entries(SVC).map(([k, v]) =>
     h('button', {'aria-pressed': String(state.svc === k), onclick: () => setService(k)}, v.name, h('small', {text: v.count + '곡'}))));
   $('#date').value = state.date;
@@ -1345,11 +1583,13 @@ const histSort = (a, b) => String(b.date).localeCompare(String(a.date)) || Strin
   await null;  // 아래 함수·상수가 모두 정의된 뒤에 시작
   try {
     EXTRA = (await dbGet('docs', 'songs')) || {};
+    const hd = await dbGet('docs', 'hidden').catch(() => null);
+    if (hd) { BASE_ON = hd.on !== false; HIDDEN = new Set(hd.paths || []); }
     rebuildSongs();
     (await dbKeys('files')).forEach(k => { if (!String(k).includes(':')) INDEX.set(k, true); });
     HIST = (await dbAll('contis')).map(([id, v]) => ({id, ...v})).sort(histSort);
     rebuildUsage();
-  } catch (e) { toast('이 브라우저에서는 저장 공간을 쓸 수 없어요. 개인 정보 보호 모드인지 확인해 주세요'); }
+  } catch (e) { rebuildSongs(); toast('이 브라우저에서는 저장 공간을 쓸 수 없어요. 개인 정보 보호 모드인지 확인해 주세요'); }
   relinkState(); commit(); renderHistBtn(); renderScoreStatus();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 })();
@@ -1395,9 +1635,58 @@ function addSongFile(path, info) {
 function rebuildSongs() {
   SONGS.length = 0; BY_NORM.clear(); KNOWN.clear(); PH.clear();
   for (const k in KEY_COUNT) delete KEY_COUNT[k];
+  addBase();
   for (const [path, v] of Object.entries(EXTRA)) if (Array.isArray(v)) addSongFile(path, {title: String(v[0] || ''), key: String(v[1] || ''), season: String(v[2] || '')});
 }
 const saveSongs = () => dbPut('docs', 'songs', EXTRA).catch(() => toast('곡 목록을 저장하지 못했어요'));
+// 기본 곡 목록: 제목·자주 쓰는 키·절기만 들어 있어요. 악보는 각자 합법적으로 구한 파일을 넣어요.
+// 곡·키마다 "곡명 키.jpg" 자리를 만들어 두고, 같은 이름(곡명·키)의 파일을 넣으면 그 자리에 붙어요
+const BASE_LIST = [];
+let HIDDEN = new Set(), BASE_ON = true;
+const BASE_BY = new Map(), BASE_PATHS = new Set();
+const basePath = (t, k) => `${t}${k ? ' ' + k : ''}.jpg`;
+const variantKey = (t, k) => norm(t) + '|' + (k || '');
+const saveHidden = () => dbPut('docs', 'hidden', {on: BASE_ON, paths: [...HIDDEN]}).catch(() => {});
+function addBase() {
+  BASE_BY.clear(); BASE_PATHS.clear();
+  if (!BASE_ON) return;
+  const have = new Set(Object.values(EXTRA).filter(Array.isArray).map(v => variantKey(String(v[0] || ''), String(v[1] || ''))));
+  for (const [t, ks, se] of BASE_LIST) for (const k of (ks ? ks.split(',') : [''])) {
+    const p = basePath(t, k), vk = variantKey(t, k);
+    BASE_BY.set(vk, p); BASE_PATHS.add(p);
+    if (HIDDEN.has(p) || have.has(vk)) continue;
+    addSongFile(p, {title: t, key: k, season: se || ''});
+  }
+}
+// 기본 목록 자리에 악보를 붙이면 내 목록에도 적어 둔다(기본 목록을 꺼도 남게)
+function pinPath(path) {
+  if (EXTRA[path]) return;
+  const sg = KNOWN.get(path); if (!sg) return;
+  const v = sg.v.find(x => x[1] === path);
+  EXTRA[path] = [sg.t, v ? v[0] : '', sg.s || ''];
+}
+// 곡(또는 한 키)을 목록에서 뺀다: 내가 넣은 곡은 지우고, 기본 목록 곡은 숨긴다. 저장한 악보·필기도 지운다
+async function dropVariants(song, key) {
+  const paths = song.v.filter(v => key == null || (v[0] || '') === key).map(v => v[1]);
+  for (const p of paths) {
+    const hh = PH.get(p) || fnv(p);
+    if (INDEX.has(hh)) { await dbDel('files', hh).catch(() => {}); INDEX.delete(hh); }
+    await dbDel('docs', 'mark:' + hh).catch(() => {});
+    if (typeof MARKS !== 'undefined') MARKS.delete(p);
+    LOCAL.delete(p); delete EXTRA[p];
+    if (BASE_PATHS.has(p)) HIDDEN.add(p);
+  }
+  await saveSongs(); await saveHidden();
+  rebuildSongs(); relinkState(); commit(); renderScoreStatus();
+}
+function addKeyTo(song, k) {
+  if (!k || song.v.some(v => (v[0] || '') === k)) { toast('이미 있는 키예요'); return; }
+  EXTRA[basePath(song.t, k)] = [song.t, k, song.s || ''];
+  saveSongs(); rebuildSongs(); relinkState(); commit();
+  const ns = BY_NORM.get(norm(song.t));
+  if (ns && PV) { PV.song = ns; PV.key = k; renderPreview(); }
+  toast(`${k}키를 더했어요. 이 키 악보 파일을 골라 주세요`);
+}
 const uploadedCount = () => INDEX.size;
 const mb = b => (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + 'MB';
 const swOn = () => !!(navigator.serviceWorker && navigator.serviceWorker.controller);
@@ -1441,7 +1730,7 @@ async function removeScore(path) {
 }
 function renderScoreStatus() {
   const b = $('#scoreBtn');
-  b.textContent = upRun ? `악보 저장 중 ${upRun.done}/${upRun.total}` : (SONGS.length ? `악보 ${uploadedCount().toLocaleString()}장` : '악보 불러오기');
+  b.textContent = upRun ? `악보 저장 중 ${upRun.done}/${upRun.total}` : (uploadedCount() ? `악보 ${uploadedCount().toLocaleString()}장` : '악보 넣기');
 }
 function openScoreDialog() {
   const d = $('#sm');
@@ -1455,11 +1744,11 @@ const canFolder = () => 'webkitdirectory' in document.createElement('input') && 
 function renderScoreDialog() {
   if (!$('#sm').open) return;
   const kids = [
-    h('div', {class: 'stat'}, h('b', {text: `${uploadedCount().toLocaleString()}장 · ${SONGS.length.toLocaleString()}곡`}), h('span', {text: '이 기기에 저장된 악보와 곡이에요. 어디에도 올라가지 않아요.'})),
+    h('div', {class: 'stat'}, h('b', {text: `악보 ${uploadedCount().toLocaleString()}장 · 곡 ${SONGS.length.toLocaleString()}곡`}), h('span', {text: '악보는 이 기기에만 저장되고 어디에도 올라가지 않아요.'})),
     h('div', {class: 'row-btns'},
       canFolder() ? h('button', {class: 'btn primary', type: 'button', disabled: !!upRun, onclick: () => $('#folderIn').click()}, '악보 폴더 불러오기') : null,
       h('button', {class: canFolder() ? 'btn' : 'btn primary', type: 'button', disabled: !!upRun, onclick: () => $('#filesIn').click()}, '악보 파일·사진 고르기')),
-    h('p', {class: 'hint', text: '파일 이름을 "곡명 키.jpg"로 해 두면(예: 시선 D.png, 은혜 Em(G).jpg) 곡명과 키가 자동으로 들어가요. (성탄) (부활)처럼 괄호로 절기도 표시할 수 있어요. 같은 곡의 다른 키 악보는 한 곡으로 묶여요. 이미 있는 악보는 건너뛰어요.'})
+    h('p', {class: 'hint', text: '파일 이름을 "곡명 키.jpg"로 해 두면(예: 시선 D.png, 은혜 Em(G).jpg) 곡명과 키가 자동으로 들어가고, 기본 목록에 있는 곡이면 그 곡에 붙어요. (성탄) (부활)처럼 괄호로 절기도 표시할 수 있어요. 같은 곡의 다른 키 악보는 한 곡으로 묶여요. 이미 있는 악보는 건너뛰어요.'})
   ];
   if (upRun) {
     const pct = upRun.total ? Math.round(upRun.done / upRun.total * 100) : 0;
@@ -1473,13 +1762,22 @@ function renderScoreDialog() {
     h('div', {class: 'builder-body'},
       h('input', {class: 'field', id: 'mTitle', placeholder: '곡 제목', 'aria-label': '곡 제목', style: 'flex:1 1 200px;min-width:0'}),
       h('select', {id: 'mKey', 'aria-label': '키'}, h('option', {value: '', text: '키'}), [...MAJ, ...MIN].map(k => h('option', {value: k, text: k}))),
-      h('button', {class: 'btn sm primary', type: 'button', onclick: () => { if (!$('#mTitle').value.trim()) { toast('곡 제목을 먼저 적어 주세요'); $('#mTitle').focus(); return; } $('#addIn').click(); }}, '악보 고르고 추가'))));
+      h('select', {id: 'mSeason', 'aria-label': '절기'}, h('option', {value: '', text: '절기 없음'}), ['대림', '성탄', '신년', '고난', '부활', '성령강림', '감사'].map(k => h('option', {value: k, text: k}))),
+      h('button', {class: 'btn sm', type: 'button', onclick: () => { if (!$('#mTitle').value.trim()) { toast('곡 제목을 먼저 적어 주세요'); $('#mTitle').focus(); return; } addManual([]); }}, '목록에만 추가'),
+      h('button', {class: 'btn sm primary', type: 'button', onclick: () => { if (!$('#mTitle').value.trim()) { toast('곡 제목을 먼저 적어 주세요'); $('#mTitle').focus(); return; } $('#addIn').click(); }}, '악보 고르고 추가'))),
+    !BASE_LIST.length ? null : h('details', {class: 'builder'},
+      h('summary', {text: `기본 곡 목록 · ${BASE_LIST.length.toLocaleString()}곡`}),
+      h('div', {class: 'builder-body', style: 'flex-direction:column;align-items:stretch'},
+        h('p', {class: 'hint', text: '찬양 제목과 자주 쓰는 키만 들어 있어요(악보는 들어 있지 않아요). 악보 파일 이름을 목록과 같은 "곡명 키.jpg"로 해 두고 불러오면 그 곡에 바로 붙어요. 곡 미리보기에서 "이 곡 악보 파일 고르기"로 사진을 붙여도 돼요.'}),
+        h('label', {class: 'tapadd'}, h('input', {type: 'checkbox', checked: BASE_ON, onchange: async e => { BASE_ON = e.target.checked; await saveHidden(); rebuildSongs(); relinkState(); commit(); renderScoreDialog(); }}), '기본 곡 목록 보이기'),
+        HIDDEN.size ? h('div', {class: 'row-btns'}, h('span', {class: 'hint', text: `목록에서 뺀 기본 곡 ${HIDDEN.size}개`}),
+          h('button', {class: 'btn sm', type: 'button', onclick: async () => { HIDDEN.clear(); await saveHidden(); rebuildSongs(); relinkState(); commit(); renderScoreDialog(); toast('뺀 곡을 다시 넣었어요'); }}, '모두 되살리기')) : null)));
   if (USAGE && USAGE.quota) kids.push(h('p', {class: 'hint', text: `저장 공간 ${mb(USAGE.usage || 0)} 사용 중 · 이 기기에서 ${mb(USAGE.quota)}까지 쓸 수 있어요`}));
   kids.push(SMC
-    ? h('div', {class: 'confirm', role: 'alert'}, h('span', {text: '저장된 악보와 곡 목록을 모두 지울까요? 콘티 기록은 남아요. 되돌릴 수 없어요.'}),
+    ? h('div', {class: 'confirm', role: 'alert'}, h('span', {text: '저장된 악보와 내가 넣은 곡을 모두 지울까요? 기본 곡 목록과 콘티 기록은 남아요. 되돌릴 수 없어요.'}),
         h('button', {class: 'btn sm danger', type: 'button', onclick: clearAllScores}, '모두 지우기'),
         h('button', {class: 'btn sm', type: 'button', onclick: () => { SMC = false; renderScoreDialog(); }}, '취소'))
-    : (SONGS.length ? h('div', {class: 'row-btns'}, h('button', {class: 'btn sm danger', type: 'button', onclick: () => { SMC = true; renderScoreDialog(); }}, '악보와 곡 목록 모두 지우기')) : null));
+    : (uploadedCount() || Object.keys(EXTRA).length ? h('div', {class: 'row-btns'}, h('button', {class: 'btn sm danger', type: 'button', onclick: () => { SMC = true; renderScoreDialog(); }}, '악보와 내가 넣은 곡 모두 지우기')) : null));
   fill($('#smBody'), ...kids);
 }
 async function clearAllScores() {
@@ -1520,15 +1818,21 @@ async function importFiles(files, fromFolder) {
   for (const [path, f] of list) {
     if (upRun.stop) break;
     try {
+      let target = path;
       if (!KNOWN.has(path)) {
         const info = parseName(path.split('/').pop());
         if (!info.title) { upRun.failed++; upRun.done++; continue; }
-        EXTRA[path] = [info.title, info.key, info.season];
-        addSongFile(path, info); upRun.added++;
-      }
-      if (INDEX.has(PH.get(path) || fnv(path))) upRun.skipped++;
-      else { const {blob, type} = await prepare(f, path); await putBlob(path, blob, type); }
-      LOCAL.set(path, f);
+        const bp = BASE_BY.get(variantKey(info.title, info.key));
+        if (bp && !EXTRA[bp] && !INDEX.has(PH.get(bp) || fnv(bp))) {
+          target = bp;
+          if (!KNOWN.has(bp)) addSongFile(bp, info);
+          upRun.matched = (upRun.matched || 0) + 1;
+        } else { EXTRA[path] = [info.title, info.key, info.season]; addSongFile(path, info); upRun.added++; }
+      } else if (BASE_PATHS.has(path) && !EXTRA[path]) upRun.matched = (upRun.matched || 0) + 1;
+      pinPath(target);
+      if (INDEX.has(PH.get(target) || fnv(target))) upRun.skipped++;
+      else { const {blob, type} = await prepare(f, path); await putBlob(target, blob, type); }
+      LOCAL.set(target, f);
     } catch (e) {
       upRun.failed++;
       if (e && e.name === 'QuotaExceededError') { upRun.stop = true; upMsg = '기기 저장 공간이 모자라요. 여기까지 저장했어요.'; upErr = true; }
@@ -1539,21 +1843,32 @@ async function importFiles(files, fromFolder) {
   await saveSongs();
   try { await lock?.release(); } catch (e) {}
   const run = upRun; upRun = null;
-  if (!upErr) upMsg = (run.stop ? '멈췄어요. ' : '') + `${run.done.toLocaleString()}장을 읽어 새 악보 ${run.added.toLocaleString()}장을 곡 목록에 넣었어요.`
+  if (!upErr) upMsg = (run.stop ? '멈췄어요. ' : '') + `${run.done.toLocaleString()}장을 읽어 새 악보 ${run.added.toLocaleString()}장을 곡 목록에 넣었어요.` + (run.matched ? ` 기본 목록 곡 ${run.matched.toLocaleString()}곡에 악보를 붙였어요.` : '')
     + (run.skipped ? ` 이미 있던 ${run.skipped.toLocaleString()}장은 건너뛰었어요.` : '') + (run.failed ? ` ${run.failed}장은 읽지 못했어요.` : '');
   relinkState(); commit(); renderScoreStatus(); renderScoreDialog(); estimateStorage();
   if (PV) renderPreview();
   if ($('#ex').open) openExport();
 }
 async function addManual(files) {
-  const title = $('#mTitle') ? $('#mTitle').value.trim() : '', key = $('#mKey') ? $('#mKey').value : '';
-  if (!title || !files.length) return;
+  const title = $('#mTitle') ? $('#mTitle').value.trim().replace(/\s+/g, ' ') : '', key = $('#mKey') ? $('#mKey').value : '', season = $('#mSeason') ? $('#mSeason').value : '';
+  if (!title) return;
+  if (!files.length) {
+    const ex = BY_NORM.get(norm(title));
+    if (ex && ex.v.some(v => (v[0] || '') === key)) { toast('이미 목록에 있는 곡·키예요'); return; }
+    EXTRA[basePath(title, key)] = [title, key, season];
+    await saveSongs(); rebuildSongs(); relinkState(); commit(); renderScoreStatus(); renderScoreDialog();
+    $('#mTitle') && ($('#mTitle').value = '');
+    toast(`목록에 넣었어요 · ${title}${key ? ' ' + key : ''}`);
+    return;
+  }
   let i = 0;
   for (const f of files) {
     if (!/^image\//.test(f.type) && !IMG_EXT.test(f.name)) continue;
-    const path = `직접 추가/${Date.now()}-${i++}-${f.name}`;
-    EXTRA[path] = [title, key, ''];
-    addSongFile(path, {title, key, season: ''});
+    const bp = basePath(title, key), free = !INDEX.has(PH.get(bp) || fnv(bp));
+    const path = i === 0 && free ? bp : `직접 추가/${Date.now()}-${i}-${f.name}`;
+    i++;
+    EXTRA[path] = [title, key, season];
+    addSongFile(path, {title, key, season});
     try { const {blob, type} = await prepare(f, f.name); await putBlob(path, blob, type); LOCAL.set(path, f); } catch (e) {}
   }
   await saveSongs();
@@ -1563,8 +1878,12 @@ async function addManual(files) {
 // 곡 이름·키 고치기: 이 곡의 모든 악보 이름을 바꾸고, 지금 보는 키 악보의 키를 바꾼다
 function editSong(song, key, newTitle, newKey) {
   const t = newTitle.trim(); if (!t) { toast('곡 제목을 적어 주세요'); return; }
-  for (const v of song.v) { const cur = EXTRA[v[1]]; if (cur) EXTRA[v[1]] = [t, (v[0] || '') === key ? newKey : cur[1], cur[2] || '']; }
-  saveSongs(); rebuildSongs(); relinkState(); commit();
+  for (const v of song.v) {
+    const k2 = (v[0] || '') === key ? newKey : (v[0] || ''), cur = EXTRA[v[1]];
+    if (cur) EXTRA[v[1]] = [t, k2, cur[2] || ''];
+    else { HIDDEN.add(v[1]); const np = basePath(t, k2); if (!EXTRA[np]) EXTRA[np] = [t, k2, song.s || '']; }
+  }
+  saveHidden(); saveSongs(); rebuildSongs(); relinkState(); commit();
   const ns = BY_NORM.get(norm(t));
   if (ns && PV) { PV.song = ns; PV.key = groupVariants(ns).has(newKey) ? newKey : [...groupVariants(ns).keys()][0]; PV.edit = false; renderPreview(); }
   toast('곡 정보를 고쳤어요');
@@ -1629,6 +1948,17 @@ async function doRemove(path) {
   if (!groupVariants(ns).has(PV.key)) PV.key = [...groupVariants(ns).keys()][0];
   renderPreview();
 }
+// 악보 찾기: 네이버·구글·유튜브 검색을 새 창으로 연다(앱 안에 다른 사이트를 띄우지 않는다)
+function findLinks(song, key) {
+  const q = encodeURIComponent(`${song.t}${key ? ' ' + key : ''} 악보`), qv = encodeURIComponent(`${song.t} 찬양`);
+  const a = (href, label) => h('a', {class: 'btn sm', href, target: '_blank', rel: 'noopener noreferrer'}, label);
+  return h('div', {class: 'find-row'},
+    h('span', {class: 'cl', text: '인터넷에서 찾기'}),
+    a(`https://search.naver.com/search.naver?query=${q}`, '네이버'),
+    a(`https://www.google.com/search?q=${q}`, '구글'),
+    a(`https://www.youtube.com/results?search_query=${qv}`, '유튜브'),
+    h('span', {class: 'hint', text: '새 창으로 열려요 · 정식으로 구한 악보만 이 곡에 넣어 주세요'}));
+}
 function renderPreview() {
   if (!PV) return;
   revokePv();
@@ -1670,22 +2000,34 @@ function renderPreview() {
     h('p', {text: '이 곡 악보가 아직 없어요.'}),
     h('p', {class: 'hint', text: '악보 파일을 고르면 이 곡에 저장돼요.'}),
     h('div', {class: 'row-btns'},
-      h('label', {class: 'btn'}, '이 곡 악보 파일 고르기', h('input', {type: 'file', accept: 'image/*,application/pdf', hidden: true, onchange: e => pickOne(e, paths[0])})),
-      h('button', {class: 'btn', type: 'button', onclick: () => openInk({song, path: null, key: PV.key, blank: true})}, '오선지에 새로 그리기'))));
+      h('label', {class: 'btn'}, '이 곡 악보 파일 고르기', h('input', {type: 'file', accept: 'image/*,application/pdf', hidden: true, onchange: e => pickOne(e, paths[0])}))),
+    findLinks(song, PV.key)));
   else if (shown.length < items.length) body.append(h('p', {class: 'hint', text: `${items.length - shown.length}장은 아직 저장되지 않았어요.`}));
   if (PV.edit) body.prepend(h('form', {class: 'edit-form', onsubmit: e => { e.preventDefault(); editSong(song, PV.key, $('#eTitle').value, $('#eKey').value); }},
     h('input', {class: 'field', id: 'eTitle', value: song.t, 'aria-label': '곡 제목'}),
     h('select', {id: 'eKey', 'aria-label': '이 악보의 키'}, h('option', {value: '', text: '키 없음'}), [...MAJ, ...MIN].map(k => h('option', {value: k, selected: k === PV.key, text: k}))),
     h('button', {class: 'btn sm primary', type: 'submit'}, '저장'),
-    h('button', {class: 'btn sm', type: 'button', onclick: () => { PV.edit = false; renderPreview(); }}, '취소')));
+    h('button', {class: 'btn sm', type: 'button', onclick: () => { PV.edit = false; renderPreview(); }}, '취소'),
+    h('span', {class: 'sep', 'aria-hidden': 'true'}),
+    h('select', {id: 'eAddKey', 'aria-label': '더할 키'}, h('option', {value: '', text: '다른 키 더하기'}), [...MAJ, ...MIN].filter(k => !song.v.some(v => v[0] === k)).map(k => h('option', {value: k, text: k}))),
+    h('button', {class: 'btn sm', type: 'button', onclick: () => addKeyTo(song, $('#eAddKey').value)}, '키 더하기')));
+  if (PV.drop) body.prepend(h('div', {class: 'confirm', role: 'alert'},
+    h('span', {text: `"${song.t}" — 목록에서 뺄까요? 이 기기에 저장한 악보 그림과 필기도 함께 지워져요.`}),
+    groupVariants(song).size > 1 ? h('button', {class: 'btn sm danger', type: 'button', onclick: async () => { const k0 = PV.key; PV.drop = false; await dropVariants(song, k0); const ns = BY_NORM.get(song.n); if (ns) { PV.song = ns; PV.key = [...groupVariants(ns).keys()][0]; renderPreview(); } else $('#pv').close(); toast(`${k0 || '키 없는'} 악보를 뺐어요`); }}, `${PV.key || '키 없음'}만 빼기`) : null,
+    h('button', {class: 'btn sm danger', type: 'button', onclick: async () => { PV.drop = false; await dropVariants(song, null); $('#pv').close(); toast(`목록에서 뺐어요 · ${song.t}`); }}, '곡 전체 빼기'),
+    h('button', {class: 'btn sm', type: 'button', onclick: () => { PV.drop = false; renderPreview(); }}, '취소')));
+  if (shown.length) body.append(findLinks(song, PV.key));
+  const pns = songNotes(song.n);
+  if (pns.length) body.prepend(h('div', {class: 'pv-notes'}, h('div', {class: 'cl', text: `이 곡의 노트 ${pns.length}`}),
+    pns.slice(0, 3).map(x => h('div', {class: 'pv-note'}, h('span', {class: 'hint', text: noteWhen(x)}), h('div', {text: noteLine(x.sg.note)})))));
   const k = PV.key, pk = parseKey(k), has = inConti(song.id), to = pk ? targetFor(song, k) : '';
   fill($('#pvActions'), 
-    h('button', {class: 'btn', type: 'button', onclick: () => openInk({song, path: null, key: PV.key, blank: true})}, '새 악보 그리기'),
     h('button', {class: 'btn primary', type: 'button', onclick: () => { state.changingBase = false; setBase(song, pk ? k : undefined); $('#pv').close(); toast(`기준곡: ${song.t}`); }},
       pk ? `${k}키로 기준곡 정하기` : '기준곡으로 정하기'),
     h('button', {class: 'btn', type: 'button', disabled: has, onclick: () => { if (addSong(song, k, to || k)) $('#pv').close(); }},
       has ? '콘티에 들어감' : (to && to !== k ? `콘티에 넣기 · ${k}→${to}` : '콘티에 넣기')),
-    h('button', {class: 'btn', type: 'button', onclick: () => { PV.edit = !PV.edit; renderPreview(); }}, '곡 이름·키 고치기'));
+    h('button', {class: 'btn', type: 'button', onclick: () => { PV.edit = !PV.edit; PV.drop = false; renderPreview(); }}, '곡 이름·키 고치기'),
+    h('button', {class: 'btn', type: 'button', onclick: () => { PV.drop = !PV.drop; PV.edit = false; renderPreview(); }}, '목록에서 빼기'));
   renderPad();
 }
 function padKeys() {
@@ -1732,7 +2074,7 @@ async function pickOne(e, path) {
   if (!f || !path) return;
   LOCAL.set(path, f);
   renderPreview(); renderScoreStatus();
-  try { const {blob, type} = await prepare(f, f.name || path); await putBlob(path, blob, type); toast('이 악보를 저장했어요'); }
+  try { const {blob, type} = await prepare(f, f.name || path); await putBlob(path, blob, type); pinPath(path); await saveSongs(); toast('이 악보를 저장했어요'); }
   catch (err) { toast('저장하지 못했어요. 이번에만 보여요'); }
   renderPreview(); renderScoreStatus();
   if ($('#ex').open) openExport();
@@ -1883,8 +2225,8 @@ function renderSections() {
       h('button', {class: 'btn sm', type: 'button', onclick: () => seqStart(si)}, '▶ 이 구간만'),
       h('button', {class: 'btn sm', type: 'button', onclick: () => { S.sections.splice(si + 1, 0, JSON.parse(JSON.stringify(sec))); commit(['seq']); }}, '복사'),
       h('button', {class: 'btn sm', type: 'button', onclick: () => { LYSEC = LYSEC === si ? -1 : si; renderSections(); }}, LYSEC === si ? '가사 닫기' : '가사 한꺼번에'),
-      h('button', {class: 'icon', type: 'button', 'aria-label': '구간 위로', disabled: si === 0, onclick: () => swap(si, si - 1)}, '▲'),
-      h('button', {class: 'icon', type: 'button', 'aria-label': '구간 아래로', disabled: si === S.sections.length - 1, onclick: () => swap(si, si + 1)}, '▼'),
+      h('button', {class: 'icon', type: 'button', 'aria-label': '구간 위로', disabled: si === 0, onclick: () => swap(si, si - 1)}, '↑'),
+      h('button', {class: 'icon', type: 'button', 'aria-label': '구간 아래로', disabled: si === S.sections.length - 1, onclick: () => swap(si, si + 1)}, '↓'),
       h('button', {class: 'icon', type: 'button', 'aria-label': '구간 지우기', disabled: S.sections.length <= 1, onclick: () => { S.sections.splice(si, 1); commit(['seq']); }}, '✕')),
     LYSEC === si ? h('div', {class: 'sec-ly'},
       h('textarea', {class: 'field', id: 'secLyText', placeholder: '마디마다 / 로 나눠 적으세요. 예: 주의 사랑이 / 나를 덮으시니 / 나 이제 / 두려움 없네', 'aria-label': sec.name + ' 가사 한꺼번에'}, (sec.ly || []).slice(0, sec.bars.length).join(' / ')),
@@ -2104,9 +2446,10 @@ async function saveHistory(silent) {
   const filled = state.slots.filter(Boolean);
   if (!filled.length) { if (!silent) toast('콘티에 곡을 먼저 넣어 주세요'); return false; }
   const base = state.base && SONGS[state.base.id];
-  const doc = {date: state.date, svc: state.svc, label: state.label, key: state.base ? state.base.key : '', base: base ? base.t : '',
+  const prev = HIST.find(c => c.id === histId()), pn = new Map(((prev && prev.songs) || []).filter(x => hasNote(x.note)).map(x => [x.n || norm(x.t), x.note]));
+  const doc = {review: (prev && prev.review) || '', date: state.date, svc: state.svc, label: state.label, key: state.base ? state.base.key : '', base: base ? base.t : '',
     med: String(state.med || '').slice(0, 2000), flow: state.flow || '', savedAt: new Date().toISOString(),
-    songs: filled.map(x => { const sg = SONGS[x.id]; return {t: x.t, n: sg ? sg.n : norm(x.t), from: x.from || '', to: x.to || '', role: x.role || '', tempo: x.tempo || '', season: sg ? songSeason(sg) : ''}; })};
+    songs: filled.map(x => { const sg = SONGS[x.id], n = sg ? sg.n : norm(x.t), o = {t: x.t, n, from: x.from || '', to: x.to || '', role: x.role || '', tempo: x.tempo || '', season: sg ? songSeason(sg) : '', form: formText(x.form)}; if (pn.get(n)) o.note = pn.get(n); return o; })};
   try {
     await dbPut('contis', histId(), doc);
     HIST = HIST.filter(x => x.id !== histId()).concat([{id: histId(), ...doc}]).sort(histSort);
@@ -2119,12 +2462,61 @@ async function saveHistory(silent) {
     return false;
   }
 }
+/* ---------- 인도자 노트: 예배 뒤 곡마다 한 줄 회고. 같은 곡을 다시 고르면 지난 노트가 보인다 ---------- */
+const NOTE_TAGS = ['좋았음', '키 높았음', '키 낮았음', '빨랐음', '느렸음', '전환 좋았음', '낯설어함', '또 부르기'];
+const hasNote = nt => !!(nt && ((nt.tags && nt.tags.length) || String(nt.text || '').trim()));
+const noteLine = nt => [...(nt.tags || []), String(nt.text || '').trim()].filter(Boolean).join(' · ');
+// 이 곡의 지난 노트(최근 것부터). except: 지금 콘티 기록은 빼고
+function songNotes(n, except) {
+  const out = [];
+  for (const c of HIST) { if (c.id === except) continue; for (const sg of c.songs || []) if ((sg.n || norm(sg.t)) === n && hasNote(sg.note)) out.push({c, sg}); }
+  return out;
+}
+const noteWhen = ({c, sg}) => `${mdText(c.date)} ${c.label || ''}${(sg.to || sg.from) ? ` (${sg.to || sg.from})` : ''}`;
+async function putHist(id, doc) { await dbPut('contis', id, doc); HIST = HIST.filter(x => x.id !== id).concat([{id, ...doc}]).sort(histSort); rebuildUsage(); onHist(); }
+let NV = null;
+function openNotes(id) {
+  const rec = HIST.find(c => c.id === id);
+  if (!rec) { toast('먼저 "기록에 저장"을 눌러 주세요'); return; }
+  NV = {id, rec, notes: (rec.songs || []).map(sg => ({tags: [...((sg.note && sg.note.tags) || [])], text: (sg.note && sg.note.text) || ''})), review: rec.review || ''};
+  const d = $('#noteDlg');
+  if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+  renderNotes();
+}
+function renderNotes() {
+  const V = NV; if (!V) return;
+  $('#noteTitle').textContent = `${mdText(V.rec.date)} ${V.rec.label || ''} · 예배 후 노트`;
+  fill($('#noteBody'),
+    h('p', {class: 'hint', text: '곡마다 한 줄이면 충분해요. 다음에 같은 곡을 고르면 이 노트가 콘티와 악보 미리보기에 보여요.'}),
+    h('ol', {class: 'note-list'}, (V.rec.songs || []).map((sg, i) => {
+      const nt = V.notes[i];
+      return h('li', {},
+        h('div', {class: 'note-song'}, h('span', {class: 'num', text: CIRC[i]}), h('b', {text: sg.t}), (sg.to || sg.from) ? h('span', {class: 'nk', text: `(${sg.to || sg.from})`}) : null),
+        h('div', {class: 'note-tags'}, NOTE_TAGS.map(tg => h('button', {type: 'button', class: 'chip', 'aria-pressed': String(nt.tags.includes(tg)),
+          onclick: () => { const k = nt.tags.indexOf(tg); if (k >= 0) nt.tags.splice(k, 1); else nt.tags.push(tg); renderNotes(); }}, tg))),
+        h('input', {class: 'field', value: nt.text, maxlength: 300, placeholder: '예: 브릿지 두 번 뒤 통성기도로 넘어가니 좋았음', 'aria-label': sg.t + ' 노트', oninput: e => { nt.text = e.target.value; }}));
+    })),
+    h('label', {class: 'cl', for: 'noteReview', text: '오늘 예배 전체'}),
+    h('textarea', {class: 'field', id: 'noteReview', rows: 3, maxlength: 1000, placeholder: '예: 오프닝이 길었음. 다음엔 메인곡을 둘째로', oninput: e => { V.review = e.target.value; }}, V.review));
+}
+async function saveNotes() {
+  const V = NV; if (!V) return;
+  const songs = (V.rec.songs || []).map((sg, i) => {
+    const o = {...sg}, nt = {tags: V.notes[i].tags.slice(), text: V.notes[i].text.trim().slice(0, 300)};
+    if (hasNote(nt)) o.note = nt; else delete o.note;
+    return o;
+  });
+  const doc = {...V.rec, songs, review: V.review.trim().slice(0, 1000), notedAt: new Date().toISOString()};
+  delete doc.id;
+  try { await putHist(V.id, doc); NV = null; $('#noteDlg').close(); toast('노트를 저장했어요'); }
+  catch (e) { toast('저장하지 못했어요. 다시 눌러 주세요'); }
+}
 function recordAfterExport() { if (EX && !EX.recorded) { EX.recorded = true; saveHistory(true).then(ok => { if (ok) toast('기록에도 저장했어요'); }); } }
 function loadHist(c) {
   state.prev = state.slots.slice();
   state.svc = c.svc in SVC ? c.svc : firstSvc();
   state.date = c.date; state.label = c.label || SVC[state.svc].label;
-  const slots = (c.songs || []).map(sg => { const song = BY_NORM.get(sg.n || norm(sg.t)); return song ? {id: song.id, t: song.t, from: sg.from || '', to: sg.to || sg.from || '', tempo: sg.tempo || '', role: sg.role || '', why: ''} : null; }).filter(Boolean);
+  const slots = (c.songs || []).map(sg => { const song = BY_NORM.get(sg.n || norm(sg.t)); return song ? {id: song.id, t: song.t, from: sg.from || '', to: sg.to || sg.from || '', tempo: sg.tempo || '', role: sg.role || '', why: '', form: sg.form || ''} : null; }).filter(Boolean);
   state.slots = [...slots, ...Array(Math.max(0, SVC[state.svc].count - slots.length)).fill(null)];
   const main = c.base && BY_NORM.get(norm(c.base));
   if (main) { state.base = {id: main.id, key: c.key || main.keys[0] || '', t: main.t}; const pk = parseKey(state.base.key); if (pk) state.player = {pc: pk.pc, minor: pk.minor}; }
@@ -2152,15 +2544,19 @@ function renderHist() {
           h('span', {class: 'hint', text: `${(c.songs || []).length}곡${c.base ? ' · 메인 ' + c.base : ''}`})),
         h('div', {class: 'hist-songs'}, (c.songs || []).map((sg, i) => {
           const hit = q && (sg.n || norm(sg.t)).includes(q);
-          return [i ? '  ' : '', CIRC[i] + ' ', hit ? h('mark', {text: sg.t}) : sg.t, sg.to && sg.from && sg.to !== sg.from ? ` (${sg.from}→${sg.to})` : ''];
+          return [i ? '  ' : '', CIRC[i] + ' ', hit ? h('mark', {text: sg.t}) : sg.t, sg.to && sg.from && sg.to !== sg.from ? ` (${sg.from}→${sg.to})` : (sg.to || sg.from) ? ` (${sg.to || sg.from})` : ''];
         })),
         c.med ? h('div', {class: 'hint', text: '묵상: ' + c.med}) : null,
+        (c.songs || []).some(x => hasNote(x.note)) || c.review ? h('div', {class: 'hist-notes'},
+          (c.songs || []).map((x, i) => hasNote(x.note) ? h('div', {}, h('b', {text: `${CIRC[i]} ${x.t}`}), ' ' + noteLine(x.note)) : null),
+          c.review ? h('div', {}, h('b', {text: '예배 전체'}), ' ' + c.review) : null) : null,
         HV.confirm === c.id
           ? h('div', {class: 'confirm', role: 'alert'}, h('span', {text: '이 기록을 지울까요? 되돌릴 수 없어요.'}),
               h('button', {class: 'btn sm danger', type: 'button', onclick: async () => { try { await dbDel('contis', c.id); HIST = HIST.filter(x => x.id !== c.id); rebuildUsage(); onHist(); toast('기록을 지웠어요'); } catch (e) { toast('지우지 못했어요. 다시 눌러 주세요'); } HV.confirm = null; renderHist(); }}, '지우기'),
               h('button', {class: 'btn sm', type: 'button', onclick: () => { HV.confirm = null; renderHist(); }}, '취소'))
           : h('div', {class: 'row-btns'},
               h('button', {class: 'btn sm primary', type: 'button', onclick: () => loadHist(c)}, '이 콘티 불러오기'),
+              h('button', {class: 'btn sm', type: 'button', onclick: () => { $('#hist').close(); openNotes(c.id); }}, (c.songs || []).some(x => hasNote(x.note)) || c.review ? '노트 고치기' : '예배 후 노트'),
               h('button', {class: 'btn sm danger', type: 'button', onclick: () => { HV.confirm = c.id; renderHist(); }}, '지우기')));
     }));
     if (!items.length) content = h('p', {class: 'hint', text: '그 곡이 들어간 콘티가 없어요.'});
@@ -2236,15 +2632,6 @@ async function saveMarks(path, strokes) {
   MARKS.set(path, strokes);
   const k = 'mark:' + (PH.get(path) || fnv(path));
   try { if (strokes.length) await dbPut('docs', k, {s: strokes}); else await dbDel('docs', k); return true; } catch (e) { return false; }
-}
-async function addDrawnScore(song, key, blob) {
-  const path = `손악보/${Date.now()}-${song.t} ${key || ''}.png`;
-  EXTRA[path] = [song.t, key || '', song.s || ''];
-  addSongFile(path, {title: song.t, key: key || '', season: song.s || ''});
-  await putBlob(path, blob, 'image/png');
-  LOCAL.set(path, new File([blob], 'drawn.png', {type: 'image/png'}));
-  await saveSongs();
-  return path;
 }
 // 진행 보관함: 이 기기(IndexedDB) docs 'progs'
 const PROG_SHARED = false;
@@ -2553,7 +2940,7 @@ async function savePpt() {
   const r = PPTV.result; if (!r) return;
   const dl = await getDownloads();
   if (!dl) { PPTV.msg = dlMsg(null); renderPpt(); return; }
-  try { await dl.save({filename: r.name, data: r.blob}); PPTV.msg = `"${r.name}"을 저장했어요.`; }
+  try { await saveOne(dl, {filename: r.name, data: r.blob}); PPTV.msg = `"${r.name}"을 저장했어요.`; }
   catch (e) { PPTV.msg = dlMsg(e); }
   renderPpt();
 }
@@ -2632,7 +3019,7 @@ function renderPpt() {
 const IS_IPAD = /iPad/.test(navigator.userAgent) || (!/Android/.test(navigator.userAgent) && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const canFolderPick = () => 'webkitdirectory' in document.createElement('input') && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && !IS_IPAD;
 
-/* ---------- 손글씨(애플펜슬): 악보에 필기하고, 빈 오선지에 새 악보를 그린다 ---------- */
+/* ---------- 손글씨(애플펜슬): 악보 위에 필기한다(연주되는 악보는 '멜로디 넣기'에서) ---------- */
 // 획은 그림 크기에 대한 비율 좌표(0~1)와 필압으로 저장해 어떤 크기로 그려도 같은 자리에 나온다
 const INK_COLORS = [['#111111', '검정'], ['#d12b2b', '빨강'], ['#2456d6', '파랑'], ['#0f8a4b', '초록']];
 let INK = null;
@@ -2688,33 +3075,16 @@ async function turnMarks(path, deg, blob) {
     return {...o, w: o.w * ratio, p};
   }));
 }
-function staffPaper() {
-  const W = 1240, H = 1754, cv = document.createElement('canvas');
-  cv.width = W; cv.height = H;
-  const g = cv.getContext('2d');
-  g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
-  g.strokeStyle = '#9aa0b4'; g.lineWidth = 1.6;
-  for (let sIdx = 0; sIdx < 10; sIdx++) {
-    const y0 = 230 + sIdx * 148;
-    if (y0 + 52 > H - 70) break;
-    for (let l = 0; l < 5; l++) { g.beginPath(); g.moveTo(80, y0 + l * 13); g.lineTo(W - 80, y0 + l * 13); g.stroke(); }
-  }
-  return cv;
-}
 async function openInk(o) {
   const song = o.song;
-  let bg, w, hgt;
-  if (o.blank) { bg = staffPaper(); w = bg.width; hgt = bg.height; }
-  else {
-    const src = await ensureSrc(o.path);
-    if (!src) { toast('이 악보를 불러오지 못했어요'); return; }
-    try { bg = await loadImg(src); } catch (e) { toast('이 악보를 불러오지 못했어요'); return; }
-    w = bg.naturalWidth; hgt = bg.naturalHeight;
-  }
-  INK = {song, path: o.path || null, key: o.key || (song.keys && song.keys[0]) || '', blank: !!o.blank, bg, w, h: hgt,
-    strokes: o.blank ? [] : (await loadMarks(o.path)).slice(), undo: [], redo: [], tool: 'pen', color: INK_COLORS[0][0], size: 1, zoom: 1,
+  const src = await ensureSrc(o.path);
+  if (!src) { toast('이 악보를 불러오지 못했어요'); return; }
+  let bg;
+  try { bg = await loadImg(src); } catch (e) { toast('이 악보를 불러오지 못했어요'); return; }
+  INK = {song, path: o.path, bg, w: bg.naturalWidth, h: bg.naturalHeight,
+    strokes: (await loadMarks(o.path)).slice(), undo: [], redo: [], tool: 'pen', color: INK_COLORS[0][0], size: 1, zoom: 1,
     penOnly: false, cur: null, erasing: false, dirty: false};
-  $('#inkTitle').textContent = o.blank ? `${song.t} · 새 악보 그리기` : `${song.t} · 필기`;
+  $('#inkTitle').textContent = `${song.t} · 필기`;
   const page = $('#inkPage'), cv = h('canvas', {id: 'inkCv', 'aria-label': '그리는 곳'});
   bg.classList && bg.classList.add('bgc');
   fill(page, bg, cv);
@@ -2810,26 +3180,14 @@ function renderInkBar() {
     sep(),
     h('div', {class: 'seg', role: 'group', 'aria-label': '확대'}, [[1, '맞춤'], [1.5, '1.5배'], [2, '2배']].map(([v, l]) =>
       h('button', {type: 'button', 'aria-pressed': String(I.zoom === v), onclick: () => { I.zoom = v; renderInkBar(); layoutInk(); }}, l))),
-    h('label', {class: 'tapadd'}, h('input', {type: 'checkbox', checked: I.penOnly, onchange: e => { I.penOnly = e.target.checked; applyInkTouch(); }}), '펜슬로만 그리기'),
-    I.blank ? h('label', {class: 'tapadd'}, '키', h('select', {'aria-label': '새 악보의 키', onchange: e => { I.key = e.target.value; }},
-      h('option', {value: '', text: '없음'}), [...MAJ, ...MIN].map(k => h('option', {value: k, selected: k === I.key, text: k})))) : null);
+    h('label', {class: 'tapadd'}, h('input', {type: 'checkbox', checked: I.penOnly, onchange: e => { I.penOnly = e.target.checked; applyInkTouch(); }}), '펜슬로만 그리기'));
 }
 async function saveInk() {
   const I = INK; if (!I) return;
   const btn = $('#inkSave'); btn.disabled = true; btn.textContent = '저장 중…';
   try {
-    if (I.blank) {
-      const blob = await new Promise(r => I.bg.toBlob(r, 'image/png'));
-      const path = await addDrawnScore(I.song, I.key, blob);
-      await saveMarks(path, I.strokes);
-      commit();
-      const ns = BY_NORM.get(I.song.n);
-      if (PV && ns) { PV.song = ns; PV.key = I.key || ''; }
-      toast('새 악보를 이 곡에 넣었어요');
-    } else {
-      const ok = await saveMarks(I.path, I.strokes);
-      toast(ok ? '필기를 저장했어요' : '필기를 이번에만 보여요(저장 못 함)');
-    }
+    const ok = await saveMarks(I.path, I.strokes);
+    toast(ok ? '필기를 저장했어요' : '필기를 이번에만 보여요(저장 못 함)');
     I.dirty = false;
     $('#inkDlg').close();
     if (PV) renderPreview();
@@ -3471,7 +3829,7 @@ async function openChart(p, mode) {
   GLM.clear();
   if (CH) CH.urls.forEach(u => URL.revokeObjectURL(u));
   const md = mel ? (mode || 'lead') : 'chords', pages = md === 'lead' ? leadPages(src) : chartPages(src);
-  const blobs = await Promise.all(pages.map(cv => new Promise(r => cv.toBlob(r, 'image/png'))));
+  const blobs = await Promise.all(pages.map(canvasBlob));
   CH = {p: src, mel, mode: md, pages, blobs, urls: blobs.map(b => URL.createObjectURL(b)), msg: ''};
   const d = $('#chartDlg');
   if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
@@ -3491,7 +3849,7 @@ function renderChart() {
           if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
           const doc = new window.jspdf.jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
           CH.pages.forEach((cv, i) => { if (i) doc.addPage('a4', 'portrait'); doc.addImage(cv.toDataURL('image/png'), 'PNG', 0, 0, 210, 297); });
-          await dl.save({filename: `${base} 코드 악보.pdf`, data: doc.output('blob')}); CH.msg = 'PDF를 저장했어요.';
+          await saveOne(dl, {filename: `${base} 코드 악보.pdf`, data: doc.output('arraybuffer')}); CH.msg = 'PDF를 저장했어요.';
         } catch (e) { CH.msg = e && e.code ? dlMsg(e) : 'PDF를 만들지 못했어요.'; }
         renderChart();
       }}, 'PDF로 저장'),
@@ -3512,9 +3870,11 @@ let EX = null, DL;
 const MIME = {png: 'image/png', pdf: 'application/pdf', jpg: 'image/jpeg', json: 'application/json', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'};
 const isTouch = () => matchMedia('(pointer: coarse)').matches;
 // 폰: 공유 창(카카오톡·파일에 저장) / 크롬·엣지: 저장 위치 고르기 / 그 밖: 다운로드 폴더
-async function saveFiles(list) {
+async function saveFiles(list, opts) {
+  const direct = !!(opts && opts.download);
   const files = list.map(({filename, data}) => { const ext = filename.split('.').pop().toLowerCase(); return new File([data], filename, {type: MIME[ext] || 'application/octet-stream'}); });
   try {
+    if (direct) throw {name: 'Skip'};
     if (isTouch() && navigator.canShare && navigator.canShare({files})) { await navigator.share({files}); return {status: 'saved'}; }
     if (files.length === 1 && window.showSaveFilePicker) {
       const f = files[0], ext = f.name.split('.').pop().toLowerCase();
@@ -3538,9 +3898,11 @@ async function saveFiles(list) {
     a.href = url; a.download = f.name; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
-  return {status: 'saved'};
+  // 폴더를 고르지 못하는 브라우저는 다운로드 폴더로 간다 — 어디 있는지 알려 준다
+  toast(files.length > 1 ? `다운로드 폴더에 ${files.length}개 파일을 저장했어요` : `다운로드 폴더에 저장했어요 · ${files[0].name}`);
+  return {status: 'saved', where: '다운로드'};
 }
-const getDownloads = async () => { DL = DL || {save: req0 => saveFiles([req0])}; return DL; };
+const getDownloads = async () => { DL = DL || {save: req0 => saveFiles([req0], {download: !!req0.download})}; return DL; };
 const hasScore = p => INDEX.has(PH.get(p) || fnv(p)) || LOCAL.has(p);
 // 그 키의 악보 중 앱에 있거나 폴더로 연결된 것만 쓴다(하나도 없으면 전부를 돌려줘 빈칸 안내)
 function slotFiles(x) {
@@ -3579,7 +3941,18 @@ async function buildPages() {
       g.font = `500 26px ${CANVAS_FONT}`; g.textBaseline = 'middle'; g.textAlign = 'left';
       let nx = rx + 74;
       for (const [t, c] of notes) { g.fillStyle = c; g.fillText(t, nx, ry + 32); nx += g.measureText(t).width + 18; }
-      const iy = ry + 72, ih = H - iy - m, files = slotFiles(x), path = files[(EX && EX.pick[x.id]) || 0] || files[0];
+      let fy = 0;
+      if (x.form) {
+        const ft = formText(x.form), FM = CANVAS_FONT;
+        let sz = 26; g.font = `600 ${sz}px ${FM}`;
+        const fits = w => g.measureText(ft).width <= w;
+        let fx = nx, row = ry + 32;
+        if (!fits(rx + halfW - nx)) { fx = rx + 74; row = ry + 66; fy = 36; }
+        while (!fits(rx + halfW - fx) && sz > 15) { sz -= 1; g.font = `600 ${sz}px ${FM}`; }
+        g.fillStyle = '#1c1b19'; g.fillText(ft, fx, row);
+        g.font = `500 26px ${CANVAS_FONT}`;
+      }
+      const iy = ry + 72 + fy, ih = H - iy - m, files = slotFiles(x), path = files[(EX && EX.pick[x.id]) || 0] || files[0];
       let drawn = false;
       const src = path ? await ensureSrc(path) : null;
       if (src) {
@@ -3593,8 +3966,8 @@ async function buildPages() {
       }
       if (!drawn) {
         g.save(); g.strokeStyle = '#b6bccf'; g.setLineDash([12, 10]); g.lineWidth = 2; g.strokeRect(rx, iy, halfW, ih); g.restore();
-        g.fillStyle = '#333333'; g.textAlign = 'center'; g.font = `700 44px ${CANVAS_FONT}`; g.fillText(x.t, rx + halfW / 2, iy + ih / 2 - 30);
-        g.font = `500 26px ${CANVAS_FONT}`; g.fillStyle = '#777777'; g.fillText(`${x.to || x.from || ''} · 악보가 아직 없어요`, rx + halfW / 2, iy + ih / 2 + 26);
+        g.fillStyle = '#333333'; g.textAlign = 'center'; g.font = `700 44px ${CANVAS_FONT}`; g.fillText(`${x.t}${(x.to || x.from) ? ` (${x.to || x.from})` : ''}`, rx + halfW / 2, iy + ih / 2 - 30);
+        g.font = `500 26px ${CANVAS_FONT}`; g.fillStyle = '#777777'; g.fillText('악보가 아직 없어요', rx + halfW / 2, iy + ih / 2 + 26);
         g.textAlign = 'left';
       }
     }
@@ -3606,7 +3979,8 @@ const fileBase = () => { const d = parseYmd(state.date); return `${String(d.getF
 const DLERR = {
   declined: '저장을 취소했어요.',
   rate_limited: '저장 확인 창이 이미 떠 있어요. 그 창을 먼저 끝내 주세요.',
-  too_large: '파일이 너무 커요. 이미지로 한 장씩 저장해 주세요.'
+  too_large: '파일이 너무 커요. 이미지로 한 장씩 저장해 주세요.',
+  empty: '파일 내용이 비어 있어요. 창을 닫고 콘티 파일을 다시 만들어 주세요.'
 };
 const dlMsg = e => DLERR[e && e.code] || '이 화면에서는 파일 저장이 안 돼요. 아래 미리보기를 길게 누르거나 오른쪽 클릭해서 저장하세요.';
 function revokeEx() { if (EX) { EX.urls.forEach(u => URL.revokeObjectURL(u)); EX.urls = []; } }
@@ -3619,49 +3993,63 @@ async function openExport() {
   renderExport();
   revokeEx();
   EX.pages = await buildPages();
-  EX.blobs = await Promise.all(EX.pages.map(cv => new Promise(r => cv.toBlob(r, 'image/png'))));
+  EX.blobs = await Promise.all(EX.pages.map(canvasBlob));
   EX.urls = EX.blobs.map(b => URL.createObjectURL(b));
   EX.busy = false;
   renderExport();
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// 폴더·파일 저장 창이 막혀 취소로 끝나는 브라우저(앱 안 브라우저 등)를 위해 '다운로드 폴더에 저장' 단추를 보여 줄지
+const DL_FALLBACK = true;
+const offerDownload = (e, fn) => { EX.retry = DL_FALLBACK && e && e.code === 'declined' ? {label: '다운로드 폴더에 저장', fn} : null; };
+// 캔버스 → PNG. toBlob이 빈 값을 주는 기기(메모리가 모자란 폰 등)에서는 dataURL로 다시 만든다
+async function canvasBlob(cv) {
+  const b = await new Promise(r => { try { cv.toBlob(r, 'image/png'); } catch (e) { r(null); } });
+  if (b && b.size) return b;
+  try { return await (await fetch(cv.toDataURL('image/png'))).blob(); } catch (e) { return null; }
+}
 // 저장 확인 창은 한 번에 하나뿐이라, 바로 이어 부르면 "이미 떠 있음"으로 막힌다 → 잠깐 쉬었다 다시 부른다
+// 그림·PDF는 Blob이 아니라 바이트로 넘긴다(저장 창으로 넘어가며 내용이 빠져 0바이트가 되는 일을 막는다)
 async function saveOne(dl, req0) {
+  let data = req0.data;
+  if (data && typeof Blob !== 'undefined' && data instanceof Blob) data = new Uint8Array(await data.arrayBuffer());
+  if (!data || (typeof data !== 'string' && !data.byteLength)) throw {code: 'empty'};
   for (let t = 0; ; t++) {
-    try { return await dl.save(req0); }
+    try { return await dl.save({...req0, data: typeof data === 'string' ? data : data.slice()}); }
     catch (e) { if (e && e.code === 'rate_limited' && t < 4) { await wait(800 + t * 700); continue; } throw e; }
   }
 }
-async function savePng(i) {
+async function savePng(i, toDownloads) {
   const dl = await getDownloads();
   if (!dl) { EX.msg = dlMsg(null); renderExport(); return false; }
-  try { await saveOne(dl, {filename: `${exName()} ${pad(i + 1)}.png`, data: EX.blobs[i]}); EX.msg = `${i + 1}쪽 이미지를 저장했어요.`; recordAfterExport(); renderExport(); return true; }
-  catch (e) { EX.msg = dlMsg(e); renderExport(); return false; }
+  EX.retry = null;
+  try { await saveOne(dl, {filename: `${exName()} ${pad(i + 1)}.png`, data: EX.blobs[i], ...(toDownloads ? {download: true} : {})}); EX.msg = `${i + 1}쪽 이미지를 저장했어요.`; recordAfterExport(); renderExport(); return true; }
+  catch (e) { EX.msg = dlMsg(e); offerDownload(e, () => savePng(i, true)); renderExport(); return false; }
 }
 // 여러 장: 폰은 공유 창 하나로, 컴퓨터는 폴더를 한 번 골라 모두 저장
-async function saveAllPng() {
-  EX.saving = true; renderExport();
+async function saveAllPng(toDownloads) {
+  EX.saving = true; EX.retry = null; renderExport();
   try {
-    const r = await saveFiles(EX.blobs.map((b, i) => ({filename: `${exName()} ${pad(i + 1)}.png`, data: b})));
+    const r = await saveFiles(EX.blobs.map((b, i) => ({filename: `${exName()} ${pad(i + 1)}.png`, data: b})), {download: toDownloads === true});
     EX.msg = r && r.where ? `이미지 ${EX.blobs.length}장을 "${r.where}" 폴더에 저장했어요.` : `이미지 ${EX.blobs.length}장을 저장했어요.`; recordAfterExport();
-  } catch (e) { EX.msg = dlMsg(e); }
+  } catch (e) { EX.msg = e && e.code === 'declined' ? '폴더 저장이 취소됐어요.' : dlMsg(e); offerDownload(e, () => saveAllPng(true)); }
   EX.saving = false; EX.next = 0; renderExport();
 }
 function loadScript(src) {
   return new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.append(el); });
 }
-async function savePdf() {
+async function savePdf(toDownloads) {
   const dl = await getDownloads();
   if (!dl) { EX.msg = dlMsg(null); renderExport(); return; }
-  EX.msg = 'PDF를 만드는 중이에요…'; renderExport();
+  EX.msg = 'PDF를 만드는 중이에요…'; EX.retry = null; renderExport();
   try {
     if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     const doc = new window.jspdf.jsPDF({orientation: 'landscape', unit: 'mm', format: 'a4', compress: true});
     EX.pages.forEach((cv, i) => { if (i) doc.addPage('a4', 'landscape'); doc.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210); });
-    await dl.save({filename: `${exName()}.pdf`, data: doc.output('blob')});
+    await saveOne(dl, {filename: `${exName()}.pdf`, data: doc.output('arraybuffer'), ...(toDownloads === true ? {download: true} : {})});
     EX.msg = 'PDF를 저장했어요.';
     recordAfterExport();
-  } catch (e) { EX.msg = e && e.code ? dlMsg(e) : 'PDF를 만들지 못했어요. 이미지로 저장해 주세요.'; }
+  } catch (e) { EX.msg = e && e.code ? dlMsg(e) : 'PDF를 만들지 못했어요. 이미지로 저장해 주세요.'; offerDownload(e, () => savePdf(true)); }
   renderExport();
 }
 const exName = () => (EX && EX.name || '').trim().replace(/[\\/:*?"<>|]/g, ' ') || fileBase();
@@ -3689,6 +4077,7 @@ function renderExport() {
       h('button', {class: 'btn', type: 'button', disabled: EX.busy || EX.saving, onclick: saveAllPng},
         EX.next > 0 && EX.next < n ? `남은 ${n - EX.next}장 이어서 저장` : n > 1 ? `이미지 ${n}장 모두 저장` : '이미지로 저장')),
     EX.msg ? h('p', {class: 'hint', role: 'status', text: EX.msg}) : null,
+    EX.retry ? h('div', {class: 'row-btns'}, h('button', {class: 'btn primary', type: 'button', onclick: () => { const f = EX.retry.fn; EX.retry = null; f(); }}, EX.retry.label), h('span', {class: 'hint', text: '이 브라우저에서 폴더 저장이 막히면 다운로드 폴더(Downloads)에 저장돼요'})) : null,
     missing ? h('div', {class: 'confirm', role: 'status'},
       h('span', {text: `악보 ${missing}곡이 아직 없어요. 곡마다 파일을 고르거나 악보를 불러오세요.`}),
       h('button', {class: 'btn sm', type: 'button', onclick: openScoreDialog}, '악보 불러오기')) : null,
@@ -3729,6 +4118,8 @@ function renderSheet() {
   const rec = HIST.find(c => c.id === histId());
   if (rec) note.textContent += ' · 기록에 저장됨';
   $('#saveHist').textContent = rec ? '기록 고치기' : '기록에 저장';
+  $('#noteBtn').hidden = !rec;
+  if (rec) $('#noteBtn').textContent = (rec.songs || []).some(x => hasNote(x.note)) || rec.review ? '예배 후 노트 고치기' : '예배 후 노트';
 
   const keyOpts = (sel, minor) => (minor ? MIN : MAJ).map(k => h('option', {value: k, selected: k === sel}, k));
   fill($('#slots'), ...state.slots.map((x, i) => {
@@ -3736,24 +4127,38 @@ function renderSheet() {
       h('div', {class: 'slot-empty', text: '비어 있음'}),
       h('div', {class: 'slot-tools'}, n > 1 ? h('button', {class: 'icon', 'aria-label': '빈 자리 지우기', onclick: () => { state.slots.splice(i, 1); commit(); }}, '✕') : null));
     const pk = parseKey(x.to) || parseKey(x.from), song = SONGS[x.id];
-    const sel = pk ? h('select', {'aria-label': x.t + ' 부를 키', onchange: e => { x.to = e.target.value; commit(['sheet']); }}, keyOpts(x.to, pk.minor)) : null;
+    const sel = pk ? h('select', {'aria-label': x.t + ' 부를 키', title: '부를 키 바꾸기', onchange: e => { x.to = e.target.value; commit(['sheet']); }}, keyOpts(x.to, pk.minor)) : null;
     const tempoNext = {'': '빠름', '빠름': '느림', '느림': ''};
     const roleNext = {'': '메인', '메인': '통성기도', '통성기도': ''};
     return h('li', {class: 'slot'},
       h('span', {class: 'num', text: CIRC[i]}),
       h('div', {},
-        h('div', {class: 'slot-title'}, song ? h('button', {onclick: () => openPreview(song, x.from)}, x.t) : x.t, song ? fnMark(song) : null),
+        h('div', {class: 'slot-title'}, song ? h('button', {onclick: () => openPreview(song, x.from)}, x.t) : x.t, song ? fnMark(song) : null,
+          sel ? h('span', {class: 'slot-key'}, h('span', {class: 'kv', text: `(${x.to || x.from})`}), sel) : null),
         h('div', {class: 'slot-meta'},
-          sel || h('span', {text: '키 정보 없음'}),
+          sel ? null : h('span', {text: '키 정보 없음'}),
           x.from && x.to && x.from !== x.to ? h('span', {text: `원키 ${x.from}`}) : null,
           h('button', {class: 'tag' + (x.tempo ? ' set' : ''), onclick: () => { x.tempo = tempoNext[x.tempo || '']; commit(['sheet']); }, 'aria-label': '템포 바꾸기'}, x.tempo || '템포'),
           h('button', {class: 'tag' + (x.role === '메인' ? ' main' : x.role === '통성기도' ? ' pray' : ''), onclick: () => { x.role = roleNext[x.role || '']; commit(['sheet']); }, 'aria-label': '역할 바꾸기'}, x.role || '역할'),
-          song ? seasonSelect(song) : null),
+          song ? seasonSelect(song) : null,
+          FE === i || x.form ? null : h('button', {class: 'tag', onclick: () => { FE = i; renderSheet(); }, 'aria-label': x.t + ' 송폼 적기'}, '+ 송폼')),
+        x.form && FE !== i ? h('button', {class: 'slot-form', type: 'button', title: '송폼 고치기', onclick: () => { FE = i; renderSheet(); }}, formText(x.form)) : null,
+        FE === i ? h('div', {class: 'form-edit'},
+          h('input', {class: 'field form-in', value: x.form || '', placeholder: '예: I - V1 - V2 - C - Br - C', 'aria-label': x.t + ' 송폼', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false',
+            oninput: e => { x.form = e.target.value; save(); }, onkeydown: e => { if (e.key === 'Enter') { x.form = formText(x.form); FE = -1; commit(['sheet']); } }}),
+          h('div', {class: 'form-chips'},
+            FORM_TOKENS.map(tk => h('button', {type: 'button', class: 'chip', onclick: () => { x.form = formText([...formTokens(x.form), tk].join(' - ')); save(); renderSheet(); }}, tk)),
+            h('button', {type: 'button', class: 'chip', 'aria-label': '마지막 부분 두 번', onclick: () => { const t = formTokens(x.form); if (t.length) { const m = /×(\d+)$/.exec(t[t.length - 1]); t[t.length - 1] = m ? t[t.length - 1].replace(/×\d+$/, '×' + (+m[1] + 1)) : t[t.length - 1] + '×2'; } x.form = t.join(' - '); save(); renderSheet(); }}, '×2'),
+            h('button', {type: 'button', class: 'chip', 'aria-label': '마지막 부분 지우기', onclick: () => { const t = formTokens(x.form); t.pop(); x.form = t.join(' - '); save(); renderSheet(); }}, '⌫')),
+          h('div', {class: 'form-foot'}, h('span', {class: 'hint', text: FORM_HELP}),
+            x.form ? h('button', {type: 'button', class: 'btn sm', onclick: () => { x.form = ''; FE = -1; commit(['sheet']); }}, '지우기') : null,
+            h('button', {type: 'button', class: 'btn sm primary', onclick: () => { x.form = formText(x.form); FE = -1; commit(['sheet']); }}, '완료'))) : null,
         song ? recentWarn(song) : null,
+        (() => { const ns = song ? songNotes(song.n, histId()) : []; return ns.length ? h('div', {class: 'slot-note'}, h('b', {text: '지난 노트'}), ` ${noteWhen(ns[0])} · ${noteLine(ns[0].sg.note)}`) : null; })(),
         x.why ? h('div', {class: 'slot-why', text: x.why}) : null),
       h('div', {class: 'slot-tools'},
-        h('button', {class: 'icon', 'aria-label': '위로', disabled: i === 0, onclick: () => { [state.slots[i - 1], state.slots[i]] = [state.slots[i], state.slots[i - 1]]; commit(); }}, '▲'),
-        h('button', {class: 'icon', 'aria-label': '아래로', disabled: i === n - 1, onclick: () => { [state.slots[i + 1], state.slots[i]] = [state.slots[i], state.slots[i + 1]]; commit(); }}, '▼'),
+        h('button', {class: 'icon', 'aria-label': '위로', disabled: i === 0, onclick: () => { [state.slots[i - 1], state.slots[i]] = [state.slots[i], state.slots[i - 1]]; commit(); }}, '↑'),
+        h('button', {class: 'icon', 'aria-label': '아래로', disabled: i === n - 1, onclick: () => { [state.slots[i + 1], state.slots[i]] = [state.slots[i], state.slots[i + 1]]; commit(); }}, '↓'),
         h('button', {class: 'icon', 'aria-label': '빼기', onclick: () => { state.slots[i] = null; commit(); }}, '✕')));
   }));
   fill($('#exampleNote'), ...(state.example ? [h('div', {class: 'example'},
@@ -3768,10 +4173,44 @@ function contiText() {
     if (!x) continue;
     const ss = SONGS[x.id] ? songSeason(SONGS[x.id]) : '';
     lines.push(`${CIRC[k++]} ${x.t} (${x.to || x.from || '키 미정'}${x.from && x.to && x.from !== x.to ? ', 원키 ' + x.from : ''})${ss ? ` (${ss})` : ''}`);
+    if (x.form) lines.push(`    ${formText(x.form)}`);
   }
   return lines.join('\n');
 }
 
+/* ---------- 단톡방 텍스트: 자주 쓰는 문구(상용문구)를 골라 콘티 위·아래에 붙인다 ---------- */
+const PHRASE_KEY = STORE + '.phrases';
+let PHRASES = (() => { try { const v = JSON.parse(localStorage.getItem(PHRASE_KEY)); if (Array.isArray(v)) return v; } catch (e) {} return [
+  {t: '이번 주 찬양 콘티 공유드립니다.', on: false, pos: 'top'},
+  {t: '연습 부탁드려요. 리허설은 토요일 저녁 7시예요.', on: false, pos: 'bottom'}]; })();
+const savePhrases = () => { try { localStorage.setItem(PHRASE_KEY, JSON.stringify(PHRASES)); } catch (e) {} };
+function copyText() {
+  const pick = pos => PHRASES.filter(x => x.on && x.pos === pos && String(x.t).trim()).map(x => x.t.trim());
+  const top = pick('top'), bottom = pick('bottom');
+  return [top.length ? top.join('\n') + '\n' : '', contiText(), bottom.length ? '\n' + bottom.join('\n') : ''].filter(Boolean).join('\n');
+}
+function openCopy() {
+  const d = $('#cpDlg');
+  if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+  $('#cpShare').hidden = !(navigator.share && matchMedia('(pointer: coarse)').matches);
+  renderCopy();
+}
+function renderCopy() {
+  if (!$('#cpDlg').open) return;
+  const changed = () => { savePhrases(); $('#cpText').value = copyText(); };
+  fill($('#cpList'), PHRASES.map((x, i) => h('li', {class: 'cp-row'},
+    h('input', {type: 'checkbox', checked: !!x.on, 'aria-label': '이 문구 넣기', onchange: e => { x.on = e.target.checked; changed(); }}),
+    h('input', {class: 'field', value: x.t, 'aria-label': '상용문구', oninput: e => { x.t = e.target.value; changed(); }}),
+    h('div', {class: 'seg', role: 'group', 'aria-label': '넣을 자리'}, [['top', '위'], ['bottom', '아래']].map(([v, l]) =>
+      h('button', {type: 'button', 'aria-pressed': String(x.pos === v), onclick: () => { x.pos = v; changed(); renderCopy(); }}, l))),
+    h('button', {class: 'icon', type: 'button', 'aria-label': '문구 지우기', onclick: () => { PHRASES.splice(i, 1); changed(); renderCopy(); }}, '✕'))));
+  $('#cpText').value = copyText();
+}
+async function doCopy() {
+  const box = $('#cpText'), text = box.value;
+  try { await navigator.clipboard.writeText(text); toast('복사했어요. 단톡방에 붙여 넣으세요'); $('#cpDlg').close(); }
+  catch (e) { box.focus(); box.select(); toast('글을 선택해 두었어요. 복사해서 쓰세요'); }
+}
 function commit(parts) {
   save();
   const all = !parts;
@@ -3786,6 +4225,7 @@ let toastTimer = 0;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800); }
 
 /* ---------- 이벤트 ---------- */
+$('#brandName').addEventListener('click', editBrand);
 $('#baseSearch').addEventListener('input', () => { baseLimit = 60; renderBaseResults(); $('#baseResults').scrollTop = 0; });
 $('#bkMaj').addEventListener('click', () => { state.baseKeyMinor = false; save(); renderBaseResults(); });
 $('#bkMin').addEventListener('click', () => { state.baseKeyMinor = true; save(); renderBaseResults(); });
@@ -3816,13 +4256,10 @@ let downMouse = false;
 const keyOf = e => { const el = e.target.closest('[data-m]'); return el ? Number(el.dataset.m) : null; };
 $('#kbd').addEventListener('pointerdown', e => { downMouse = e.pointerType !== 'touch'; if (downMouse) { const m = keyOf(e); if (m != null) tapKey(m); } });
 $('#kbd').addEventListener('click', e => { if (downMouse) return; const m = keyOf(e); if (m != null) tapKey(m); });
-$('#copy').addEventListener('click', () => {
-  const text = contiText(), box = $('#copybox');
-  const fallback = () => { box.hidden = false; box.value = text; box.focus(); box.select(); toast('텍스트를 선택해 두었어요. 복사해서 쓰세요'); };
-  try {
-    navigator.clipboard.writeText(text).then(() => { box.hidden = true; toast('복사했어요. 단톡방에 붙여 넣으세요'); }, fallback);
-  } catch (e) { fallback(); }
-});
+$('#copy').addEventListener('click', openCopy);
+$('#cpCopy').addEventListener('click', doCopy);
+$('#cpShare').addEventListener('click', async () => { try { await navigator.share({text: $('#cpText').value}); } catch (e) {} });
+$('#cpClose').addEventListener('click', () => $('#cpDlg').close());
 $('#addSlot').addEventListener('click', () => { if (state.slots.length < CIRC.length) { state.slots.push(null); commit(['sheet']); } });
 $('#clear').addEventListener('click', () => { state.prev = state.slots.slice(); state.slots = Array(SVC[state.svc].count).fill(null); state.flow = ''; state.example = false; commit(); toast('콘티를 비웠어요'); });
 $('#scoreBtn').addEventListener('click', () => {
@@ -3914,6 +4351,10 @@ $('#bTypedForm').addEventListener('submit', e => {
   addCustom(relOf(c, playerKey()));
 });
 $('#saveHist').addEventListener('click', () => saveHistory(false));
+$('#noteBtn').addEventListener('click', () => openNotes(histId()));
+$('#cpAdd').addEventListener('submit', e => { e.preventDefault(); const v = $('#cpNew').value.trim(); if (!v) return; PHRASES.push({t: v, on: true, pos: 'bottom'}); savePhrases(); $('#cpNew').value = ''; renderCopy(); });
+$('#noteSave').addEventListener('click', saveNotes);
+$('#noteCancel').addEventListener('click', () => { NV = null; $('#noteDlg').close(); });
 $('#histBtn').addEventListener('click', () => {
   const d = $('#hist');
   if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
@@ -3937,13 +4378,15 @@ function renderSettings() {
   });
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   fill($('#setBody'),
-    h('div', {class: 'group-h'}, h('span', {text: '예배'}), h('span', {text: '위쪽 버튼에 이 순서로 보여요'})),
+    h('div', {class: 'group-h'}, h('span', {text: '화면 제목'}), h('span', {text: '맨 위 이름 · 비우면 콘티노트'})),
+    h('input', {class: 'field', value: APP_TITLE, placeholder: '콘티노트 (예: ○○교회 찬양팀)', maxlength: 30, 'aria-label': '화면 제목', oninput: e => setAppTitle(e.target.value)}),
+    h('div', {class: 'group-h', style: 'margin-top:14px'}, h('span', {text: '예배'}), h('span', {text: '위쪽 버튼에 이 순서로 보여요'})),
     h('div', {class: 'svc-list'}, rows),
     h('div', {class: 'row-btns'},
       h('button', {class: 'btn sm', type: 'button', onclick: () => { const id = 's' + Date.now().toString(36); SVC[id] = {name: '새 예배', count: 4, dow: 0, label: '새 예배', skipEdge: false}; saveSvc(); renderTop(); renderSettings(); }}, '+ 예배 추가'),
       h('button', {class: 'btn sm', type: 'button', onclick: () => { SVC = JSON.parse(JSON.stringify(DEFAULT_SVC)); saveSvc(); if (!SVC[state.svc]) setService(firstSvc()); else commit(); renderSettings(); }}, '기본으로')),
     h('div', {class: 'group-h', style: 'margin-top:14px'}, h('span', {text: '백업'}), h('span', {text: '곡 목록 · 기록 · 설정'})),
-    h('p', {class: 'hint', text: '콘티노트의 자료는 모두 이 기기 안에만 저장돼요. 기기를 바꾸거나 브라우저 기록을 지우기 전에 백업 파일을 만들어 두세요. 곡 목록·가사·진행 보관함·기록·설정·필기·손으로 그린 악보가 들어가요. 올린 악보 그림과 곡별 PPT는 백업에 들어가지 않으니, 새 기기에서는 다시 불러오세요(같은 파일이면 필기가 다시 붙어요).'}),
+    h('p', {class: 'hint', text: '콘티노트의 자료는 모두 이 기기 안에만 저장돼요. 기기를 바꾸거나 브라우저 기록을 지우기 전에 백업 파일을 만들어 두세요. 곡 목록·가사·진행 보관함·기록·설정·필기가 들어가요. 올린 악보 그림과 곡별 PPT는 백업에 들어가지 않으니, 새 기기에서는 다시 불러오세요(같은 파일이면 필기가 다시 붙어요).'}),
     h('div', {class: 'row-btns'},
       h('button', {class: 'btn', type: 'button', onclick: makeBackup}, '백업 파일 만들기'),
       h('button', {class: 'btn', type: 'button', onclick: () => $('#restoreIn').click()}, '백업 불러오기')),
@@ -3964,7 +4407,7 @@ async function makeBackup() {
   const marks = {}, drawn = {};
   for (const [k, v] of await dbAll('docs').catch(() => [])) if (String(k).startsWith('mark:') && v && Array.isArray(v.s)) marks[k] = v;
   for (const [, v] of await dbAll('files').catch(() => [])) if (v && v.blob && String(v.path || '').startsWith('손악보/')) drawn[v.path] = await blobToDataUrl(v.blob);
-  const data = {app: 'continote', version: 1, savedAt: new Date().toISOString(), songs: EXTRA, contis: HIST, services: SVC, seasonOv: state.seasonOv, seq: state.seq, lyrics, progs, pptOpt: state.pptOpt, marks, drawn};
+  const data = {app: 'continote', version: 1, savedAt: new Date().toISOString(), songs: EXTRA, contis: HIST, services: SVC, seasonOv: state.seasonOv, seq: state.seq, lyrics, progs, pptOpt: state.pptOpt, marks, drawn, hidden: {on: BASE_ON, paths: [...HIDDEN]}, appTitle: APP_TITLE};
   try { await saveFiles([{filename: `콘티노트 백업 ${ymd(new Date())}.json`, data: JSON.stringify(data)}]); toast('백업 파일을 만들었어요'); }
   catch (e) { if (!e || e.code !== 'declined') toast('백업 파일을 저장하지 못했어요'); }
 }
@@ -3980,8 +4423,10 @@ async function restoreBackup(file) {
     HIST = (await dbAll('contis')).map(([id, v]) => ({id, ...v})).sort(histSort);
     if (data.services && typeof data.services === 'object' && Object.keys(data.services).length) { SVC = data.services; saveSvc(); if (!SVC[state.svc]) state.svc = firstSvc(); }
     if (data.seasonOv && typeof data.seasonOv === 'object') state.seasonOv = {...state.seasonOv, ...data.seasonOv};
+    if (typeof data.appTitle === 'string' && data.appTitle.trim()) setAppTitle(data.appTitle);
     if (data.progs && typeof data.progs === 'object') { const a = (await dbGet('docs', 'progs').catch(() => null)) || {}; for (const [k, v] of Object.entries(data.progs)) if (v && typeof v === 'object' && !a[k]) a[k] = v; await dbPut('docs', 'progs', a); }
     if (data.lyrics && typeof data.lyrics === 'object') { const a = (await dbGet('docs', 'lyrics').catch(() => null)) || {}; for (const [k, v] of Object.entries(data.lyrics)) if (typeof v === 'string' && !a[k]) a[k] = v; await dbPut('docs', 'lyrics', a); LYR_ALL = a; }
+    if (data.hidden && Array.isArray(data.hidden.paths)) { data.hidden.paths.forEach(x => HIDDEN.add(String(x))); BASE_ON = data.hidden.on !== false; await saveHidden(); rebuildSongs(); }
     if (data.drawn && typeof data.drawn === 'object') for (const [p, u] of Object.entries(data.drawn)) if (KNOWN.has(p) && typeof u === 'string' && u.startsWith('data:image/') && !INDEX.has(PH.get(p) || fnv(p))) await putBlob(p, await (await fetch(u)).blob(), 'image/png');
     if (data.marks && typeof data.marks === 'object') { const have = new Set(await dbKeys('docs')); for (const [k, v] of Object.entries(data.marks)) if (/^mark:[0-9a-f]{8}$/.test(k) && v && Array.isArray(v.s) && !have.has(k)) await dbPut('docs', k, {s: v.s}); MARKS.clear(); }
     rebuildUsage(); relinkState(); commit(); renderHistBtn(); renderSettings(); renderScoreStatus();

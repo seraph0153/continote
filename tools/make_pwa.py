@@ -34,7 +34,10 @@ HEAD = '''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="기준곡 하나로 시작하는 찬양 콘티. 같은 키 후보곡, 화음 듣기, 마디 진행, A4 콘티 파일까지 무료로 쓰는 찬양 인도자 도구.">
-<meta name="theme-color" content="#24368f">
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -55,8 +58,8 @@ s = s.replace('<body>\n<div class="wrap">', '<body>\n<div class="wrap">\n  <div 
 s = s.rstrip() + '\n</body>\n</html>\n'
 
 # ---------------------------------------------------------------- 화면
-rep('<h1 class="brand">찬양 콘티<small>기준곡 하나로 시작하는 한 주의 찬양 순서</small></h1>',
-    '<h1 class="brand">콘티노트<small>기준곡 하나로 시작하는 찬양 콘티</small></h1>')
+rep('<h1 class="brand"><button class="brand-name" id="brandName" type="button" title="눌러서 제목 바꾸기">찬양 콘티</button><small id="brandSub">기준곡 하나로 시작하는 한 주의 찬양 순서</small></h1>',
+    '<h1 class="brand"><button class="brand-name" id="brandName" type="button" title="눌러서 제목 바꾸기">콘티노트</button><small id="brandSub">기준곡 하나로 시작하는 찬양 콘티</small></h1>')
 rep('''    <button class="btn histbtn" id="histBtn" type="button">기록</button>''',
     '''    <button class="btn histbtn" id="histBtn" type="button">기록</button>
     <button class="btn" id="setBtn" type="button">설정</button>
@@ -568,15 +571,6 @@ async function saveMarks(path, strokes) {
   const k = 'mark:' + (PH.get(path) || fnv(path));
   try { if (strokes.length) await dbPut('docs', k, {s: strokes}); else await dbDel('docs', k); return true; } catch (e) { return false; }
 }
-async function addDrawnScore(song, key, blob) {
-  const path = `손악보/${Date.now()}-${song.t} ${key || ''}.png`;
-  EXTRA[path] = [song.t, key || '', song.s || ''];
-  addSongFile(path, {title: song.t, key: key || '', season: song.s || ''});
-  await putBlob(path, blob, 'image/png');
-  LOCAL.set(path, new File([blob], 'drawn.png', {type: 'image/png'}));
-  await saveSongs();
-  return path;
-}
 // 진행 보관함: 이 기기(IndexedDB) docs 'progs'
 const PROG_SHARED = false;
 const progAll = async () => (await dbGet('docs', 'progs').catch(() => null)) || {};
@@ -604,9 +598,11 @@ rep("""const getDownloads = async () => {
 };""", r'''const MIME = {png: 'image/png', pdf: 'application/pdf', jpg: 'image/jpeg', json: 'application/json', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'};
 const isTouch = () => matchMedia('(pointer: coarse)').matches;
 // 폰: 공유 창(카카오톡·파일에 저장) / 크롬·엣지: 저장 위치 고르기 / 그 밖: 다운로드 폴더
-async function saveFiles(list) {
+async function saveFiles(list, opts) {
+  const direct = !!(opts && opts.download);
   const files = list.map(({filename, data}) => { const ext = filename.split('.').pop().toLowerCase(); return new File([data], filename, {type: MIME[ext] || 'application/octet-stream'}); });
   try {
+    if (direct) throw {name: 'Skip'};
     if (isTouch() && navigator.canShare && navigator.canShare({files})) { await navigator.share({files}); return {status: 'saved'}; }
     if (files.length === 1 && window.showSaveFilePicker) {
       const f = files[0], ext = f.name.split('.').pop().toLowerCase();
@@ -630,16 +626,18 @@ async function saveFiles(list) {
     a.href = url; a.download = f.name; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
-  return {status: 'saved'};
+  // 폴더를 고르지 못하는 브라우저는 다운로드 폴더로 간다 — 어디 있는지 알려 준다
+  toast(files.length > 1 ? `다운로드 폴더에 ${files.length}개 파일을 저장했어요` : `다운로드 폴더에 저장했어요 · ${files[0].name}`);
+  return {status: 'saved', where: '다운로드'};
 }
-const getDownloads = async () => { DL = DL || {save: req0 => saveFiles([req0])}; return DL; };''')
+const getDownloads = async () => { DL = DL || {save: req0 => saveFiles([req0], {download: !!req0.download})}; return DL; };''')
 rep_between("// 여러 장: 한 장씩 차례로 저장하고", "function loadScript(src) {", """// 여러 장: 폰은 공유 창 하나로, 컴퓨터는 폴더를 한 번 골라 모두 저장
-async function saveAllPng() {
-  EX.saving = true; renderExport();
+async function saveAllPng(toDownloads) {
+  EX.saving = true; EX.retry = null; renderExport();
   try {
-    const r = await saveFiles(EX.blobs.map((b, i) => ({filename: `${exName()} ${pad(i + 1)}.png`, data: b})));
+    const r = await saveFiles(EX.blobs.map((b, i) => ({filename: `${exName()} ${pad(i + 1)}.png`, data: b})), {download: toDownloads === true});
     EX.msg = r && r.where ? `이미지 ${EX.blobs.length}장을 "${r.where}" 폴더에 저장했어요.` : `이미지 ${EX.blobs.length}장을 저장했어요.`; recordAfterExport();
-  } catch (e) { EX.msg = dlMsg(e); }
+  } catch (e) { EX.msg = e && e.code === 'declined' ? '폴더 저장이 취소됐어요.' : dlMsg(e); offerDownload(e, () => saveAllPng(true)); }
   EX.saving = false; EX.next = 0; renderExport();
 }
 """)
@@ -682,13 +680,15 @@ function renderSettings() {
   });
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   fill($('#setBody'),
-    h('div', {class: 'group-h'}, h('span', {text: '예배'}), h('span', {text: '위쪽 버튼에 이 순서로 보여요'})),
+    h('div', {class: 'group-h'}, h('span', {text: '화면 제목'}), h('span', {text: '맨 위 이름 · 비우면 콘티노트'})),
+    h('input', {class: 'field', value: APP_TITLE, placeholder: '콘티노트 (예: ○○교회 찬양팀)', maxlength: 30, 'aria-label': '화면 제목', oninput: e => setAppTitle(e.target.value)}),
+    h('div', {class: 'group-h', style: 'margin-top:14px'}, h('span', {text: '예배'}), h('span', {text: '위쪽 버튼에 이 순서로 보여요'})),
     h('div', {class: 'svc-list'}, rows),
     h('div', {class: 'row-btns'},
       h('button', {class: 'btn sm', type: 'button', onclick: () => { const id = 's' + Date.now().toString(36); SVC[id] = {name: '새 예배', count: 4, dow: 0, label: '새 예배', skipEdge: false}; saveSvc(); renderTop(); renderSettings(); }}, '+ 예배 추가'),
       h('button', {class: 'btn sm', type: 'button', onclick: () => { SVC = JSON.parse(JSON.stringify(DEFAULT_SVC)); saveSvc(); if (!SVC[state.svc]) setService(firstSvc()); else commit(); renderSettings(); }}, '기본으로')),
     h('div', {class: 'group-h', style: 'margin-top:14px'}, h('span', {text: '백업'}), h('span', {text: '곡 목록 · 기록 · 설정'})),
-    h('p', {class: 'hint', text: '콘티노트의 자료는 모두 이 기기 안에만 저장돼요. 기기를 바꾸거나 브라우저 기록을 지우기 전에 백업 파일을 만들어 두세요. 곡 목록·가사·진행 보관함·기록·설정·필기·손으로 그린 악보가 들어가요. 올린 악보 그림과 곡별 PPT는 백업에 들어가지 않으니, 새 기기에서는 다시 불러오세요(같은 파일이면 필기가 다시 붙어요).'}),
+    h('p', {class: 'hint', text: '콘티노트의 자료는 모두 이 기기 안에만 저장돼요. 기기를 바꾸거나 브라우저 기록을 지우기 전에 백업 파일을 만들어 두세요. 곡 목록·가사·진행 보관함·기록·설정·필기가 들어가요. 올린 악보 그림과 곡별 PPT는 백업에 들어가지 않으니, 새 기기에서는 다시 불러오세요(같은 파일이면 필기가 다시 붙어요).'}),
     h('div', {class: 'row-btns'},
       h('button', {class: 'btn', type: 'button', onclick: makeBackup}, '백업 파일 만들기'),
       h('button', {class: 'btn', type: 'button', onclick: () => $('#restoreIn').click()}, '백업 불러오기')),
@@ -725,6 +725,7 @@ async function restoreBackup(file) {
     HIST = (await dbAll('contis')).map(([id, v]) => ({id, ...v})).sort(histSort);
     if (data.services && typeof data.services === 'object' && Object.keys(data.services).length) { SVC = data.services; saveSvc(); if (!SVC[state.svc]) state.svc = firstSvc(); }
     if (data.seasonOv && typeof data.seasonOv === 'object') state.seasonOv = {...state.seasonOv, ...data.seasonOv};
+    if (typeof data.appTitle === 'string' && data.appTitle.trim()) setAppTitle(data.appTitle);
     if (data.progs && typeof data.progs === 'object') { const a = (await dbGet('docs', 'progs').catch(() => null)) || {}; for (const [k, v] of Object.entries(data.progs)) if (v && typeof v === 'object' && !a[k]) a[k] = v; await dbPut('docs', 'progs', a); }
     if (data.lyrics && typeof data.lyrics === 'object') { const a = (await dbGet('docs', 'lyrics').catch(() => null)) || {}; for (const [k, v] of Object.entries(data.lyrics)) if (typeof v === 'string' && !a[k]) a[k] = v; await dbPut('docs', 'lyrics', a); LYR_ALL = a; }
     if (data.drawn && typeof data.drawn === 'object') for (const [p, u] of Object.entries(data.drawn)) if (KNOWN.has(p) && typeof u === 'string' && u.startsWith('data:image/') && !INDEX.has(PH.get(p) || fnv(p))) await putBlob(p, await (await fetch(u)).blob(), 'image/png');
@@ -814,6 +815,223 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 if (location.hostname === 'localhost') window.__ct = {importFiles, SONGS, INDEX, state: () => state, openPpt, makePpt, PPTV, setSongPpt, saveLyrics, buildPpt, mel: () => MEL, openChart, chartState: () => CH};
 '''
 rep("// 폰 아래 이동 메뉴: 누르면 그 칸으로, 지금 보고 있는 칸은 표시", SETTINGS.strip('\n') + "\n// 폰 아래 이동 메뉴: 누르면 그 칸으로, 지금 보고 있는 칸은 표시")
+
+# ---------------------------------------------------------------- 기본 곡 목록 + 목록 추가·빼기
+# 곡 제목·자주 쓰는 키·절기만 넣는다(파일 이름의 개인 메모·괄호 표시와 악보 그림은 넣지 않음)
+import json, unicodedata
+def base_list():
+    # 개인 곡 목록에서 만든 기본 목록은 공개 허락을 받은 뒤에만 넣는다: CONTINOTE_BASE=1 python3 tools/make_pwa.py
+    if os.environ.get('CONTINOTE_BASE') != '1': return []
+    src = os.path.join(ROOT, 'private', 'songs.json')
+    if not os.path.exists(src): return []
+    merged = {}
+    for sg in json.load(open(src, encoding='utf-8')):
+        t = unicodedata.normalize('NFC', str(sg.get('t', ''))).strip()
+        t = re.sub(r'^\d+\s+', '', t)          # "01 깨어 있으라" → "깨어 있으라"
+        t = re.sub(r'^\d+장\s+', '', t)        # "498장 저 죽어가는 자" → 찬송가 번호는 빼고
+        season = sg.get('s') or ''
+        sm = re.search(r'\s*\((대림|성탄|신년|송구영신|고난|사순|종려|부활|성령강림|감사|추수감사|맥추감사)\)', t)
+        if sm:
+            season = season or {'송구영신': '신년', '사순': '고난', '종려': '고난', '추수감사': '감사', '맥추감사': '감사'}.get(sm.group(1), sm.group(1))
+            t = (t[:sm.start()] + t[sm.end():]).strip()
+        # 출처·악보 메모 괄호는 빼고 부제는 남긴다: (찬) (새찬송) (찬350) (461) (어노인팅) (GA) …
+        t = re.sub(r'\s*\((?:찬|새찬송|찬\s*\d+|\d+|어노인팅|GA|FIA|구|최덕신[^)]*)\)', '', t)
+        t = re.sub(r'\s*찬\s*\d+$', '', t)          # "무덤에 머물러 찬160"
+        t = re.sub(r'(?<=[가-힣a-zA-Z])\s*\d{3}$', '', t)  # 찬송가 번호 "509" (네 자리 "부흥 2000"은 남김)
+        t = re.sub(r'(?<!\d)\s*0\d$', '', t)                # 파일 번호 "00", "01"
+        t = re.sub(r'(?:\s+\d)+$', '', t) if re.search(r'[가-힣]\s+\d(\s+\d)+$', t) else t  # "구주삼고 4 4"
+        t = re.sub(r'(?<=[A-Za-z])\s*1$', '', t)     # "Still1", "still 1"
+        t = re.sub(r'\s+', ' ', t).strip()
+        if not t: continue
+        k0 = re.sub(r'\s+', '', t).lower()
+        e = merged.setdefault(k0, [t, [], ''])
+        for v in sg.get('v', []):
+            if v and v[0] and v[0] not in e[1]: e[1].append(v[0])
+        if season and not e[2]: e[2] = season
+    return [[t, ','.join(ks), se] for t, ks, se in sorted(merged.values(), key=lambda x: x[0])]
+BASE = base_list()
+print('기본 곡 목록', len(BASE), '곡')
+
+rep("const saveSongs = () => dbPut('docs', 'songs', EXTRA).catch(() => toast('곡 목록을 저장하지 못했어요'));",
+"""const saveSongs = () => dbPut('docs', 'songs', EXTRA).catch(() => toast('곡 목록을 저장하지 못했어요'));
+// 기본 곡 목록: 제목·자주 쓰는 키·절기만 들어 있어요. 악보는 각자 합법적으로 구한 파일을 넣어요.
+// 곡·키마다 "곡명 키.jpg" 자리를 만들어 두고, 같은 이름(곡명·키)의 파일을 넣으면 그 자리에 붙어요
+const BASE_LIST = """ + json.dumps(BASE, ensure_ascii=False, separators=(',', ':')) + """;
+let HIDDEN = new Set(), BASE_ON = true;
+const BASE_BY = new Map(), BASE_PATHS = new Set();
+const basePath = (t, k) => `${t}${k ? ' ' + k : ''}.jpg`;
+const variantKey = (t, k) => norm(t) + '|' + (k || '');
+const saveHidden = () => dbPut('docs', 'hidden', {on: BASE_ON, paths: [...HIDDEN]}).catch(() => {});
+function addBase() {
+  BASE_BY.clear(); BASE_PATHS.clear();
+  if (!BASE_ON) return;
+  const have = new Set(Object.values(EXTRA).filter(Array.isArray).map(v => variantKey(String(v[0] || ''), String(v[1] || ''))));
+  for (const [t, ks, se] of BASE_LIST) for (const k of (ks ? ks.split(',') : [''])) {
+    const p = basePath(t, k), vk = variantKey(t, k);
+    BASE_BY.set(vk, p); BASE_PATHS.add(p);
+    if (HIDDEN.has(p) || have.has(vk)) continue;
+    addSongFile(p, {title: t, key: k, season: se || ''});
+  }
+}
+// 기본 목록 자리에 악보를 붙이면 내 목록에도 적어 둔다(기본 목록을 꺼도 남게)
+function pinPath(path) {
+  if (EXTRA[path]) return;
+  const sg = KNOWN.get(path); if (!sg) return;
+  const v = sg.v.find(x => x[1] === path);
+  EXTRA[path] = [sg.t, v ? v[0] : '', sg.s || ''];
+}
+// 곡(또는 한 키)을 목록에서 뺀다: 내가 넣은 곡은 지우고, 기본 목록 곡은 숨긴다. 저장한 악보·필기도 지운다
+async function dropVariants(song, key) {
+  const paths = song.v.filter(v => key == null || (v[0] || '') === key).map(v => v[1]);
+  for (const p of paths) {
+    const hh = PH.get(p) || fnv(p);
+    if (INDEX.has(hh)) { await dbDel('files', hh).catch(() => {}); INDEX.delete(hh); }
+    await dbDel('docs', 'mark:' + hh).catch(() => {});
+    if (typeof MARKS !== 'undefined') MARKS.delete(p);
+    LOCAL.delete(p); delete EXTRA[p];
+    if (BASE_PATHS.has(p)) HIDDEN.add(p);
+  }
+  await saveSongs(); await saveHidden();
+  rebuildSongs(); relinkState(); commit(); renderScoreStatus();
+}
+function addKeyTo(song, k) {
+  if (!k || song.v.some(v => (v[0] || '') === k)) { toast('이미 있는 키예요'); return; }
+  EXTRA[basePath(song.t, k)] = [song.t, k, song.s || ''];
+  saveSongs(); rebuildSongs(); relinkState(); commit();
+  const ns = BY_NORM.get(norm(song.t));
+  if (ns && PV) { PV.song = ns; PV.key = k; renderPreview(); }
+  toast(`${k}키를 더했어요. 이 키 악보 파일을 골라 주세요`);
+}""")
+rep("""  SONGS.length = 0; BY_NORM.clear(); KNOWN.clear(); PH.clear();
+  for (const k in KEY_COUNT) delete KEY_COUNT[k];
+  for (const [path, v] of Object.entries(EXTRA))""", """  SONGS.length = 0; BY_NORM.clear(); KNOWN.clear(); PH.clear();
+  for (const k in KEY_COUNT) delete KEY_COUNT[k];
+  addBase();
+  for (const [path, v] of Object.entries(EXTRA))""")
+rep("""    EXTRA = (await dbGet('docs', 'songs')) || {};
+    rebuildSongs();""", """    EXTRA = (await dbGet('docs', 'songs')) || {};
+    const hd = await dbGet('docs', 'hidden').catch(() => null);
+    if (hd) { BASE_ON = hd.on !== false; HIDDEN = new Set(hd.paths || []); }
+    rebuildSongs();""")
+rep("  } catch (e) { toast('이 브라우저에서는 저장 공간을 쓸 수 없어요. 개인 정보 보호 모드인지 확인해 주세요'); }\n  relinkState(); commit(); renderHistBtn(); renderScoreStatus();",
+    "  } catch (e) { rebuildSongs(); toast('이 브라우저에서는 저장 공간을 쓸 수 없어요. 개인 정보 보호 모드인지 확인해 주세요'); }\n  relinkState(); commit(); renderHistBtn(); renderScoreStatus();")
+# 불러오기: 기본 목록과 이름(곡명·키)이 같으면 그 자리에 붙인다
+rep("""    try {
+      if (!KNOWN.has(path)) {
+        const info = parseName(path.split('/').pop());
+        if (!info.title) { upRun.failed++; upRun.done++; continue; }
+        EXTRA[path] = [info.title, info.key, info.season];
+        addSongFile(path, info); upRun.added++;
+      }
+      if (INDEX.has(PH.get(path) || fnv(path))) upRun.skipped++;
+      else { const {blob, type} = await prepare(f, path); await putBlob(path, blob, type); }
+      LOCAL.set(path, f);""", """    try {
+      let target = path;
+      if (!KNOWN.has(path)) {
+        const info = parseName(path.split('/').pop());
+        if (!info.title) { upRun.failed++; upRun.done++; continue; }
+        const bp = BASE_BY.get(variantKey(info.title, info.key));
+        if (bp && !EXTRA[bp] && !INDEX.has(PH.get(bp) || fnv(bp))) {
+          target = bp;
+          if (!KNOWN.has(bp)) addSongFile(bp, info);
+          upRun.matched = (upRun.matched || 0) + 1;
+        } else { EXTRA[path] = [info.title, info.key, info.season]; addSongFile(path, info); upRun.added++; }
+      } else if (BASE_PATHS.has(path) && !EXTRA[path]) upRun.matched = (upRun.matched || 0) + 1;
+      pinPath(target);
+      if (INDEX.has(PH.get(target) || fnv(target))) upRun.skipped++;
+      else { const {blob, type} = await prepare(f, path); await putBlob(target, blob, type); }
+      LOCAL.set(target, f);""")
+rep("""  if (!upErr) upMsg = (run.stop ? '멈췄어요. ' : '') + `${run.done.toLocaleString()}장을 읽어 새 악보 ${run.added.toLocaleString()}장을 곡 목록에 넣었어요.`""",
+    """  if (!upErr) upMsg = (run.stop ? '멈췄어요. ' : '') + `${run.done.toLocaleString()}장을 읽어 새 악보 ${run.added.toLocaleString()}장을 곡 목록에 넣었어요.` + (run.matched ? ` 기본 목록 곡 ${run.matched.toLocaleString()}곡에 악보를 붙였어요.` : '')""")
+# 곡 직접 추가: 악보 없이 목록에만, 또는 악보와 함께. 이름은 "곡명 키" 규칙으로
+rep("""async function addManual(files) {
+  const title = $('#mTitle') ? $('#mTitle').value.trim() : '', key = $('#mKey') ? $('#mKey').value : '';
+  if (!title || !files.length) return;
+  let i = 0;
+  for (const f of files) {
+    if (!/^image\\//.test(f.type) && !IMG_EXT.test(f.name)) continue;
+    const path = `직접 추가/${Date.now()}-${i++}-${f.name}`;
+    EXTRA[path] = [title, key, ''];
+    addSongFile(path, {title, key, season: ''});""", """async function addManual(files) {
+  const title = $('#mTitle') ? $('#mTitle').value.trim().replace(/\\s+/g, ' ') : '', key = $('#mKey') ? $('#mKey').value : '', season = $('#mSeason') ? $('#mSeason').value : '';
+  if (!title) return;
+  if (!files.length) {
+    const ex = BY_NORM.get(norm(title));
+    if (ex && ex.v.some(v => (v[0] || '') === key)) { toast('이미 목록에 있는 곡·키예요'); return; }
+    EXTRA[basePath(title, key)] = [title, key, season];
+    await saveSongs(); rebuildSongs(); relinkState(); commit(); renderScoreStatus(); renderScoreDialog();
+    $('#mTitle') && ($('#mTitle').value = '');
+    toast(`목록에 넣었어요 · ${title}${key ? ' ' + key : ''}`);
+    return;
+  }
+  let i = 0;
+  for (const f of files) {
+    if (!/^image\\//.test(f.type) && !IMG_EXT.test(f.name)) continue;
+    const bp = basePath(title, key), free = !INDEX.has(PH.get(bp) || fnv(bp));
+    const path = i === 0 && free ? bp : `직접 추가/${Date.now()}-${i}-${f.name}`;
+    i++;
+    EXTRA[path] = [title, key, season];
+    addSongFile(path, {title, key, season});""")
+rep("""      h('select', {id: 'mKey', 'aria-label': '키'}, h('option', {value: '', text: '키'}), [...MAJ, ...MIN].map(k => h('option', {value: k, text: k}))),
+      h('button', {class: 'btn sm primary', type: 'button', onclick: () => { if (!$('#mTitle').value.trim()) { toast('곡 제목을 먼저 적어 주세요'); $('#mTitle').focus(); return; } $('#addIn').click(); }}, '악보 고르고 추가'))));""",
+"""      h('select', {id: 'mKey', 'aria-label': '키'}, h('option', {value: '', text: '키'}), [...MAJ, ...MIN].map(k => h('option', {value: k, text: k}))),
+      h('select', {id: 'mSeason', 'aria-label': '절기'}, h('option', {value: '', text: '절기 없음'}), ['대림', '성탄', '신년', '고난', '부활', '성령강림', '감사'].map(k => h('option', {value: k, text: k}))),
+      h('button', {class: 'btn sm', type: 'button', onclick: () => { if (!$('#mTitle').value.trim()) { toast('곡 제목을 먼저 적어 주세요'); $('#mTitle').focus(); return; } addManual([]); }}, '목록에만 추가'),
+      h('button', {class: 'btn sm primary', type: 'button', onclick: () => { if (!$('#mTitle').value.trim()) { toast('곡 제목을 먼저 적어 주세요'); $('#mTitle').focus(); return; } $('#addIn').click(); }}, '악보 고르고 추가'))),
+    !BASE_LIST.length ? null : h('details', {class: 'builder'},
+      h('summary', {text: `기본 곡 목록 · ${BASE_LIST.length.toLocaleString()}곡`}),
+      h('div', {class: 'builder-body', style: 'flex-direction:column;align-items:stretch'},
+        h('p', {class: 'hint', text: '찬양 제목과 자주 쓰는 키만 들어 있어요(악보는 들어 있지 않아요). 악보 파일 이름을 목록과 같은 "곡명 키.jpg"로 해 두고 불러오면 그 곡에 바로 붙어요. 곡 미리보기에서 "이 곡 악보 파일 고르기"로 사진을 붙여도 돼요.'}),
+        h('label', {class: 'tapadd'}, h('input', {type: 'checkbox', checked: BASE_ON, onchange: async e => { BASE_ON = e.target.checked; await saveHidden(); rebuildSongs(); relinkState(); commit(); renderScoreDialog(); }}), '기본 곡 목록 보이기'),
+        HIDDEN.size ? h('div', {class: 'row-btns'}, h('span', {class: 'hint', text: `목록에서 뺀 기본 곡 ${HIDDEN.size}개`}),
+          h('button', {class: 'btn sm', type: 'button', onclick: async () => { HIDDEN.clear(); await saveHidden(); rebuildSongs(); relinkState(); commit(); renderScoreDialog(); toast('뺀 곡을 다시 넣었어요'); }}, '모두 되살리기')) : null)));""")
+rep("""    h('p', {class: 'hint', text: '파일 이름을 "곡명 키.jpg"로 해 두면(예: 시선 D.png, 은혜 Em(G).jpg) 곡명과 키가 자동으로 들어가요. (성탄) (부활)처럼 괄호로 절기도 표시할 수 있어요. 같은 곡의 다른 키 악보는 한 곡으로 묶여요. 이미 있는 악보는 건너뛰어요.'})""",
+    """    h('p', {class: 'hint', text: '파일 이름을 "곡명 키.jpg"로 해 두면(예: 시선 D.png, 은혜 Em(G).jpg) 곡명과 키가 자동으로 들어가고, 기본 목록에 있는 곡이면 그 곡에 붙어요. (성탄) (부활)처럼 괄호로 절기도 표시할 수 있어요. 같은 곡의 다른 키 악보는 한 곡으로 묶여요. 이미 있는 악보는 건너뛰어요.'})""")
+rep("    h('div', {class: 'stat'}, h('b', {text: `${uploadedCount().toLocaleString()}장 · ${SONGS.length.toLocaleString()}곡`}), h('span', {text: '이 기기에 저장된 악보와 곡이에요. 어디에도 올라가지 않아요.'})),",
+    "    h('div', {class: 'stat'}, h('b', {text: `악보 ${uploadedCount().toLocaleString()}장 · 곡 ${SONGS.length.toLocaleString()}곡`}), h('span', {text: '악보는 이 기기에만 저장되고 어디에도 올라가지 않아요.'})),")
+rep("  b.textContent = upRun ? `악보 저장 중 ${upRun.done}/${upRun.total}` : (SONGS.length ? `악보 ${uploadedCount().toLocaleString()}장` : '악보 불러오기');",
+    "  b.textContent = upRun ? `악보 저장 중 ${upRun.done}/${upRun.total}` : (uploadedCount() ? `악보 ${uploadedCount().toLocaleString()}장` : '악보 넣기');")
+rep("    ? h('div', {class: 'confirm', role: 'alert'}, h('span', {text: '저장된 악보와 곡 목록을 모두 지울까요? 콘티 기록은 남아요. 되돌릴 수 없어요.'}),",
+    "    ? h('div', {class: 'confirm', role: 'alert'}, h('span', {text: '저장된 악보와 내가 넣은 곡을 모두 지울까요? 기본 곡 목록과 콘티 기록은 남아요. 되돌릴 수 없어요.'}),")
+rep("    : (SONGS.length ? h('div', {class: 'row-btns'}, h('button', {class: 'btn sm danger', type: 'button', onclick: () => { SMC = true; renderScoreDialog(); }}, '악보와 곡 목록 모두 지우기')) : null));",
+    "    : (uploadedCount() || Object.keys(EXTRA).length ? h('div', {class: 'row-btns'}, h('button', {class: 'btn sm danger', type: 'button', onclick: () => { SMC = true; renderScoreDialog(); }}, '악보와 내가 넣은 곡 모두 지우기')) : null));")
+# 곡 이름·키 고치기: 기본 목록 곡은 숨기고 내 목록에 새 이름으로
+rep("  for (const v of song.v) { const cur = EXTRA[v[1]]; if (cur) EXTRA[v[1]] = [t, (v[0] || '') === key ? newKey : cur[1], cur[2] || '']; }\n  saveSongs(); rebuildSongs();",
+    """  for (const v of song.v) {
+    const k2 = (v[0] || '') === key ? newKey : (v[0] || ''), cur = EXTRA[v[1]];
+    if (cur) EXTRA[v[1]] = [t, k2, cur[2] || ''];
+    else { HIDDEN.add(v[1]); const np = basePath(t, k2); if (!EXTRA[np]) EXTRA[np] = [t, k2, song.s || '']; }
+  }
+  saveHidden(); saveSongs(); rebuildSongs();""")
+# 미리보기 자리에 악보를 붙이면 내 목록에도 남긴다
+rep("  try { const {blob, type} = await prepare(f, f.name || path); await putBlob(path, blob, type); toast('이 악보를 저장했어요'); }",
+    "  try { const {blob, type} = await prepare(f, f.name || path); await putBlob(path, blob, type); pinPath(path); await saveSongs(); toast('이 악보를 저장했어요'); }")
+# 미리보기: 키 추가, 목록에서 빼기
+rep("""    h('button', {class: 'btn sm', type: 'button', onclick: () => { PV.edit = false; renderPreview(); }}, '취소')));""",
+    """    h('button', {class: 'btn sm', type: 'button', onclick: () => { PV.edit = false; renderPreview(); }}, '취소'),
+    h('span', {class: 'sep', 'aria-hidden': 'true'}),
+    h('select', {id: 'eAddKey', 'aria-label': '더할 키'}, h('option', {value: '', text: '다른 키 더하기'}), [...MAJ, ...MIN].filter(k => !song.v.some(v => v[0] === k)).map(k => h('option', {value: k, text: k}))),
+    h('button', {class: 'btn sm', type: 'button', onclick: () => addKeyTo(song, $('#eAddKey').value)}, '키 더하기')));
+  if (PV.drop) body.prepend(h('div', {class: 'confirm', role: 'alert'},
+    h('span', {text: `"${song.t}" — 목록에서 뺄까요? 이 기기에 저장한 악보 그림과 필기도 함께 지워져요.`}),
+    groupVariants(song).size > 1 ? h('button', {class: 'btn sm danger', type: 'button', onclick: async () => { const k0 = PV.key; PV.drop = false; await dropVariants(song, k0); const ns = BY_NORM.get(song.n); if (ns) { PV.song = ns; PV.key = [...groupVariants(ns).keys()][0]; renderPreview(); } else $('#pv').close(); toast(`${k0 || '키 없는'} 악보를 뺐어요`); }}, `${PV.key || '키 없음'}만 빼기`) : null,
+    h('button', {class: 'btn sm danger', type: 'button', onclick: async () => { PV.drop = false; await dropVariants(song, null); $('#pv').close(); toast(`목록에서 뺐어요 · ${song.t}`); }}, '곡 전체 빼기'),
+    h('button', {class: 'btn sm', type: 'button', onclick: () => { PV.drop = false; renderPreview(); }}, '취소')));""")
+rep("""    h('button', {class: 'btn', type: 'button', onclick: () => { PV.edit = !PV.edit; renderPreview(); }}, '곡 이름·키 고치기'));
+  renderPad();""", """    h('button', {class: 'btn', type: 'button', onclick: () => { PV.edit = !PV.edit; PV.drop = false; renderPreview(); }}, '곡 이름·키 고치기'),
+    h('button', {class: 'btn', type: 'button', onclick: () => { PV.drop = !PV.drop; PV.edit = false; renderPreview(); }}, '목록에서 빼기'));
+  renderPad();""")
+# 백업에 '목록에서 뺀 곡'도
+rep("lyrics, progs, pptOpt: state.pptOpt, marks, drawn};", "lyrics, progs, pptOpt: state.pptOpt, marks, drawn, hidden: {on: BASE_ON, paths: [...HIDDEN]}, appTitle: APP_TITLE};")
+rep("    if (data.drawn && typeof data.drawn === 'object')", "    if (data.hidden && Array.isArray(data.hidden.paths)) { data.hidden.paths.forEach(x => HIDDEN.add(String(x))); BASE_ON = data.hidden.on !== false; await saveHidden(); rebuildSongs(); }\n    if (data.drawn && typeof data.drawn === 'object')")
+
+# 인도자 노트: 이 기기(IndexedDB) 기록에 저장
+rep("async function putHist(id, doc) { if (!DB) throw new Error('db'); await DB.doc('contis/' + id).set(doc); }",
+    "async function putHist(id, doc) { await dbPut('contis', id, doc); HIST = HIST.filter(x => x.id !== id).concat([{id, ...doc}]).sort(histSort); rebuildUsage(); onHist(); }")
+rep("  catch (e) { toast(DB === undefined ? '저장하지 못했어요' : '노트는 기록을 저장할 수 있을 때 남길 수 있어요'); }",
+    "  catch (e) { toast('저장하지 못했어요. 다시 눌러 주세요'); }")
+
+rep("const DL_FALLBACK = false;", "const DL_FALLBACK = true;")
 
 # ---------------------------------------------------------------- 남은 claude.ai 흔적이 없는지 확인
 for bad in [r'window\.claude', r'\bASSETS\b', r'(?<![A-Za-z])DB\.', r'\bSAMPLE\b', r'flushIndex', r'connectFolder', r'\bUPERR\b', r'renderDraft', r'aiBox\(', r'askDraft', r'__SONGS__', r'claude\.ai']:
