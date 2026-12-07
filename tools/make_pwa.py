@@ -77,6 +77,7 @@ rep('''<input type="file" id="folderIn" webkitdirectory multiple hidden>''', '''
 <input type="file" id="addIn" accept="image/*" multiple hidden>
 <input type="file" id="restoreIn" accept="application/json,.json" hidden>''')
 rep('<script id="songs-data" type="application/json">__SONGS__</script>\n', '')
+rep('<script id="archive-data" type="application/json">__ARCHIVE__</script>\n', '')
 rep(".toast{position:fixed;", """.svc-list{display:flex;flex-direction:column;gap:8px}
 .svc-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px 8px;align-items:center}
 .svc-row select{border:1px solid var(--line-strong);background:var(--paper);border-radius:6px;padding:6px;font-size:14px}
@@ -176,10 +177,10 @@ rep("    aiBox('rank'),\n", '')
 rep_between("function renderDraft() {", "/* ---------- 악보:", '')
 rep_between("/* ---------- Claude ---------- */", "function renderPick() {", '')
 rep("""function renderPick() {
-  ['rec', 'all', 'draft'].forEach(t => {""", """function renderPick() {
-  ['rec', 'all'].forEach(t => {""")
+  ['rec', 'all', 'past', 'draft'].forEach(t => {""", """function renderPick() {
+  ['rec', 'all', 'past'].forEach(t => {""")
 rep("  if (state.tab === 'draft') renderDraft();\n", '')
-rep("['rec', 'all', 'draft'].forEach(t => $('#tab-' + t)", "['rec', 'all'].forEach(t => $('#tab-' + t)")
+rep("['rec', 'all', 'past', 'draft'].forEach(t => $('#tab-' + t)", "['rec', 'all', 'past'].forEach(t => $('#tab-' + t)")
 
 # ---------------------------------------------------------------- 콘티 메모·빈 칸·예시
 rep("""  if (state.svc === 'fri') { const send = new Date(d); send.setDate(d.getDate() - 1); note.textContent = `${send.getMonth() + 1}월 ${send.getDate()}일 목요일 오전에 보내기`; }
@@ -507,12 +508,31 @@ rep("""      has ? '콘티에 들어감' : (to && to !== k ? `콘티에 넣기 �
   renderPad();""", """      has ? '콘티에 들어감' : (to && to !== k ? `콘티에 넣기 · ${k}→${to}` : '콘티에 넣기')),
     h('button', {class: 'btn', type: 'button', onclick: () => { PV.edit = !PV.edit; renderPreview(); }}, '곡 이름·키 고치기'));
   renderPad();""")
-rep_between("async function pickOne(e, path) {", "/* ---------- 마디 진행:", r'''async function pickOne(e, path) {
-  const f = e.target.files && e.target.files[0];
+rep_between("async function pickOne(f, path) {", "/* ---------- 마디 진행:", r'''async function pickOne(f, path) {
   if (!f || !path) return;
   LOCAL.set(path, f);
   renderPreview(); renderScoreStatus();
   try { const {blob, type} = await prepare(f, f.name || path); await putBlob(path, blob, type); toast('이 악보를 저장했어요'); }
+  catch (err) { toast('저장하지 못했어요. 이번에만 보여요'); }
+  renderPreview(); renderScoreStatus();
+  if ($('#ex').open) openExport();
+}
+// 같은 곡에 악보를 하나 더 넣는다(둘째 쪽, 다른 편곡). 파일 이름이 이 곡 이름+키면 그 키로, 아니면 지금 보는 키로
+function addedPath(f, song, key) {
+  const info = parseName(f.name || ''), k = norm(info.title) === song.n && info.key ? info.key : key || '';
+  const ext = ((f.name || '').match(/\.[A-Za-z0-9]+$/) || ['.jpg'])[0].toLowerCase();
+  let t = Date.now(), path;
+  do path = `추가/${song.t}${k ? ' ' + k : ''} ${(t++).toString(36)}${ext}`; while (KNOWN.has(path));
+  return {k, path};
+}
+async function addScore(f, song, key) {
+  if (!f) return;
+  const {k, path} = addedPath(f, song, key);
+  if (!addSongFile(path, {title: song.t, key: k, season: song.s || ''})) return;
+  EXTRA[path] = [song.t, k, song.s || ''];
+  LOCAL.set(path, f); PV.key = k;
+  renderPreview(); renderScoreStatus();
+  try { await saveSongs(); const {blob, type} = await prepare(f, f.name || path); await putBlob(path, blob, type); toast(`${song.t}${k ? ' ' + k : ''} 악보를 더했어요`); }
   catch (err) { toast('저장하지 못했어요. 이번에만 보여요'); }
   renderPreview(); renderScoreStatus();
   if ($('#ex').open) openExport();
@@ -1033,8 +1053,27 @@ rep("  catch (e) { toast(DB === undefined ? '저장하지 못했어요' : '노�
 
 rep("const DL_FALLBACK = false;", "const DL_FALLBACK = true;")
 
+# 옛 콘티(이맘때): 공개판에는 넣지 않고, 각자 기기에서 불러온 파일을 IndexedDB docs 'archive'에 둔다
+rep("""    HIST = (await dbAll('contis')).map(([id, v]) => ({id, ...v})).sort(histSort);
+    rebuildUsage();
+  } catch (e) {""", """    HIST = (await dbAll('contis')).map(([id, v]) => ({id, ...v})).sort(histSort);
+    setArchive(await dbGet('docs', 'archive').catch(() => null));
+    rebuildUsage();
+  } catch (e) {""")
+rep("const svcGroup = s =>", """// 옛 콘티 한 줄: {d: 날짜, w: 교회, s: 예배, p?: 설교 후, t: [[곡, 키]]}
+function setArchive(v) {
+  ARCHIVE.length = 0;
+  if (Array.isArray(v)) for (const c of v) if (c && typeof c.d === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(c.d) && Array.isArray(c.t))
+    ARCHIVE.push({d: c.d, w: String(c.w || ''), s: String(c.s || ''), ...(c.p ? {p: 1} : {}), t: c.t.filter(Array.isArray).map(x => [String(x[0] || ''), String(x[1] || '')])});
+}
+const svcGroup = s =>""")
+rep("lyrics, progs, pptOpt: state.pptOpt, marks, drawn, hidden:", "lyrics, progs, pptOpt: state.pptOpt, marks, drawn, ...(ARCHIVE.length ? {archive: ARCHIVE} : {}), hidden:")
+rep("    if (data.drawn && typeof data.drawn === 'object')", "    if (Array.isArray(data.archive)) { setArchive(data.archive); await dbPut('docs', 'archive', ARCHIVE.slice()); }\n    if (data.drawn && typeof data.drawn === 'object')")
+rep("toast('백업을 불러왔어요. 올린 악보 그림은 다시 불러와 주세요');", "toast(Array.isArray(data.archive) ? `백업을 불러왔어요. 옛 콘티 ${ARCHIVE.length.toLocaleString()}개도 들어왔어요` : '백업을 불러왔어요. 올린 악보 그림은 다시 불러와 주세요');")
+rep("곡 목록·가사·진행 보관함·기록·설정·필기가 들어가요.", "곡 목록·가사·진행 보관함·기록·옛 콘티·설정·필기가 들어가요.")
+
 # ---------------------------------------------------------------- 남은 claude.ai 흔적이 없는지 확인
-for bad in [r'window\.claude', r'\bASSETS\b', r'(?<![A-Za-z])DB\.', r'\bSAMPLE\b', r'flushIndex', r'connectFolder', r'\bUPERR\b', r'renderDraft', r'aiBox\(', r'askDraft', r'__SONGS__', r'claude\.ai']:
+for bad in [r'window\.claude', r'\bASSETS\b', r'(?<![A-Za-z])DB\.', r'\bSAMPLE\b', r'flushIndex', r'connectFolder', r'\bUPERR\b', r'renderDraft', r'aiBox\(', r'askDraft', r'__SONGS__', r'__ARCHIVE__', r'claude\.ai']:
     assert not re.search(bad, s), bad
 
 out = os.path.join(ROOT, 'docs', 'index.html')
